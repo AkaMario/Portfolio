@@ -85,7 +85,7 @@ function ProjectCard() {
   ];
 
   return (
-    <div className="grid min-w-0 grid-cols-1 gap-8 md:grid-cols-2">
+    <div data-animate="stagger" className="grid min-w-0 grid-cols-1 gap-6 md:grid-cols-2">
       {proyectos.map((proyecto, index) => (
         <PortfolioWindowCard
           key={proyecto.titulo}

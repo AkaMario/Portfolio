@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mario Developer",
-  description: "Portfolio of Mario Uparela - Web Developer and UX/UI Designer",
+  title: "Mario Uparela · Software Architect",
+  description: "Portfolio of Mario Uparela, software architect and full-stack engineer. MCP servers for AI agents, offline-first apps and AI data pipelines.",
 };
 
 export default function RootLayout({
@@ -26,8 +26,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-
-      
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >

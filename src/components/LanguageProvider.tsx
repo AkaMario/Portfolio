@@ -54,12 +54,12 @@ export default function LanguageProvider({ children }: { children: ReactNode }) 
         onClick={toggleLanguage}
         aria-label={t("Cambiar idioma a español", "Switch language to English")}
         title={t("Cambiar a español", "Switch to English")}
-        className="fixed right-4 top-4 z-50 flex min-h-11 items-center gap-2 border-2 border-black bg-gray-300 px-3 py-2 font-mono text-xs font-bold text-black shadow-[3px_3px_0_#6b7280] transition-[transform,box-shadow] hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-none active:translate-x-[3px] active:translate-y-[3px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none sm:right-6 sm:top-6"
+        className="fixed right-4 top-4 z-50 flex min-h-11 items-center gap-2 rounded-xl border border-line bg-panel/80 px-3 py-2 font-mono text-xs font-semibold text-gray-100 backdrop-blur-md transition-colors hover:border-brand sm:right-6 sm:top-6"
       >
         <Languages size={16} aria-hidden="true" />
-        <span lang="en" className={language === "en" ? "underline underline-offset-4" : "text-gray-600"}>EN</span>
+        <span lang="en" className={language === "en" ? "text-white" : "text-gray-500"}>EN</span>
         <span aria-hidden="true">/</span>
-        <span lang="es" className={language === "es" ? "underline underline-offset-4" : "text-gray-600"}>ES</span>
+        <span lang="es" className={language === "es" ? "text-white" : "text-gray-500"}>ES</span>
       </button>
       {children}
     </LanguageContext.Provider>

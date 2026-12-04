@@ -22,11 +22,12 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="mt-20 w-full min-w-0 scroll-mt-24 px-4 sm:px-6">
-      <div className="rounded-2xl border-[3px] border-gray-600 bg-neutral-950 p-6 shadow-[6px_6px_0_#6b7280] sm:p-8">
-        <p className="mb-4 font-mono text-xs tracking-widest text-gray-400">{t("[ NEXT PROJECT: YOURS ]", "[ PRÓXIMO PROYECTO: EL TUYO ]")}</p>
-        <h2 id="contact-heading" className="text-3xl font-black tracking-tight text-gray-100 sm:text-4xl">{t("Let's build something together.", "¿Construimos algo juntos?")}</h2>
-        <p className="mb-6 mt-4 max-w-lg text-sm leading-relaxed text-gray-400">{t("Have an idea, a project, or a collaboration in mind? Tell me what you'd like to create.", "¿Tienes una idea, un proyecto o una colaboración en mente? Cuéntame qué te gustaría crear.")}</p>
+    <section id="contact" aria-labelledby="contact-heading" className="w-full min-w-0 scroll-mt-24">
+      <div data-animate="fade-up" className="relative overflow-hidden rounded-3xl border border-line bg-panel p-6 sm:p-10">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand/25 blur-3xl" />
+        <p className="mb-4 font-mono text-sm text-signal">{t("Next project: yours", "Próximo proyecto: el tuyo")}</p>
+        <h2 id="contact-heading" className="text-3xl font-extrabold tracking-tight text-gray-100 sm:text-5xl">{t("Let's build something together.", "¿Construimos algo juntos?")}</h2>
+        <p className="mb-6 mt-4 max-w-lg text-base leading-relaxed text-muted">{t("Have an idea, a project, or a collaboration in mind? Tell me what you'd like to create.", "¿Tienes una idea, un proyecto o una colaboración en mente? Cuéntame qué te gustaría crear.")}</p>
         <a className="break-all font-mono text-sm text-gray-200 underline decoration-gray-500 underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href={mailto}>{email}</a>
         <div className="mt-6 flex flex-wrap gap-4">
           <a className={`${cardStyles.button} ${cardStyles.primary}`} href={mailto}><Mail size={16} aria-hidden="true" />{t("Email me", "Escríbeme")}</a>

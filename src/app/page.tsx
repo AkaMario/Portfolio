@@ -1,12 +1,12 @@
 "use client";
 
 import { useLanguage } from "@/components/LanguageProvider";
-import RetroWorkstation from "@/components/RetroWorkstation";
 import TextType from "@/components/TextType";
-import PixelBlast from "@/components/PixelBlast";
 import ProjectCard from "@/components/ProjectCard";
-// import {  } from "lucide-react";
-import { Github, Linkedin, Send } from "pixelarticons/react";
+import { ArrowDown, Github, Linkedin } from "lucide-react";
+import Tux3D from "@/components/Tux3D";
+import ArchitectureSection from "@/components/ArchitectureSection";
+import ScrollEffects from "@/components/ScrollEffects";
 import TimeLine from "@/components/TimeLine";
 import { LogoLoop } from "@/components/LogoLoop";
 import {
@@ -82,183 +82,147 @@ const techLogos = [
   { node: <AzureIcon />, title: "Azure", href: "https://azure.microsoft.com" },
 ];
 
+const sectionTitle = "text-3xl font-extrabold tracking-tight text-gray-100 md:text-5xl";
+const sectionLead = "mt-4 mb-10 max-w-2xl text-base leading-relaxed text-muted";
+const pillLink =
+  "inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-panel/80 px-4 text-sm font-semibold text-gray-100 transition-colors hover:border-brand hover:text-white";
+
 export default function Home() {
   const { language, t } = useLanguage();
   return (
-    <div className="relative">
-      <div className="fixed inset-0 -z-10 overflow-hidden">
-        <PixelBlast
-          variant="square"
-          pixelSize={4}
-          color="#333333"
-          patternScale={2}
-          patternDensity={1}
-          pixelSizeJitter={0}
-          enableRipples
-          rippleSpeed={0.4}
-          rippleThickness={0.12}
-          rippleIntensityScale={1.5}
-          liquidStrength={0.12}
-          liquidRadius={1.2}
-          liquidWobbleSpeed={5}
-          speed={0.5}
-          edgeFade={0.25}
-          transparent
-        />
-      </div>
-
-      <div className="flex h-full items-center justify-center font-sans md:px-32">
-        <main className="flex min-h-screen w-full max-w-3xl flex-col items-center py-32 px-16sm:items-start gap-7 pb-24">
-          {/* Section de titulo y botones */}
-          <section className="w-full">
-            <div className="grid min-w-0 items-center gap-4 px-6 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:gap-2 md:px-0">
-            <section className="w-full min-w-0 flex flex-col items-start">
-              <div className="flex min-w-0 flex-col gap-6 items-start w-full">
-                <div className="w-full space-y-1 text-[clamp(2rem,9vw,2.5rem)] font-bold leading-[1.15] tracking-tight text-blue-600 sm:text-5xl">
-                  <p>
-                    Print<span className="text-white">(&apos;</span>
-                  </p>
-                  <p className="text-white">Mario Uparela</p>
-                  <TextType
-                    key={language}
-                    text={[
-                      t("Web developer", "Desarrollador web"),
-                      t("UX/UI designer", "Diseñador UX/UI"),
-                      t("Full-Stack Engineer", "Ingeniero Full-Stack"),
-                    ]}
-                    typingSpeed={75}
-                    pauseDuration={2500}
-                    showCursor
-                    cursorCharacter="|"
-                    deletingSpeed={50}
-                    cursorBlinkDuration={0.5}
-                    className="min-h-[2.3em] text-white lg:min-h-[1.15em]"
-                  />
-                  <p className="text-white">&apos;)</p>
-                </div>
-              </div>
-
-            </section>
-            <RetroWorkstation />
-            </div>
-            <section className="mt-10 md:p-0 px-6 flex flex-col gap-6">
-              <div className="md:w-full ">
-                <p className="text-white text-lg sm:text-sm md:text-lg md:w-full">
-                  {t(
-                    "Welcome to my portfolio! I'm Mario, a passionate web developer and UX/UI designer dedicated to crafting exceptional digital experiences. Explore my projects and skills as you navigate through my work.",
-                    "¡Bienvenido a mi portafolio! Soy Mario, un desarrollador web y diseñador UX/UI apasionado por crear experiencias digitales excepcionales. Explora mis proyectos y habilidades a través de mi trabajo.",
-                  )}
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center justify-start md:gap-8 sm:gap-6 gap-4">
-                <a href="https://github.com/AkaMario">
-                  <button className="px-3 py-3 font-mono font-bold text-black bg-gray-300 border-4 border-black shadow-[4px_4px_0px_0px_rgba(255,255,255,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all hover:bg-lime-500">
-                    <Github className="w-6 h-6" />
-                  </button>
-                </a>
-                <a href="https://www.linkedin.com/in/mario-uparela-posada-18661632b/">
-                  <button className="px-3 py-3 font-mono font-bold text-black bg-gray-300 border-4 border-black shadow-[4px_4px_0px_0px_rgba(255,255,255,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all hover:bg-blue-500">
-                    <Linkedin className="w-6 h-6" />
-                  </button>
-                </a>
-                <a href="mailto:mariouppo1@gmail.com?subject=Mario.Dev%20portafolio&body=Hola%2C%20vi%20tu%20portafolio%2C%20me%20interesa.">
-                  <button className="px-3 py-3 font-mono font-bold text-black bg-gray-300 border-4 border-black shadow-[4px_4px_0px_0px_rgba(255,255,255,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all hover:bg-red-500">
-                    <Send className="w-6 h-6" />
-                  </button>
-                </a>
-              </div>
-            </section>
-          </section>
-
-          {/* Section de timeline */}
-          <section
-            id="experience"
-            className="w-full min-w-0 mt-20 scroll-mt-24"
-            aria-label={t(
-              "Experience and education",
-              "Experiencia y formación",
-            )}
-          >
-            <div className="w-full">
-              <TimeLine />
-            </div>
-          </section>
-
-          {/* Section de proyectos */}
-          <section id="projects" className="w-full min-w-0 mt-8 scroll-mt-24">
-            <div className="w-full px-4 sm:px-6">
-              {/* <p className="mb-3 font-mono text-xs tracking-widest text-gray-400">{t("[ PROJECTS.DIR ]", "[ PROYECTOS.DIR ]")}</p> */}
-              <h2 className="mb-4 text-3xl font-bold text-gray-100 md:text-5xl">
-                {t("Projects", "Proyectos")}
-              </h2>
-              <p className="mb-8 text-sm leading-relaxed text-gray-400">
-                {t(
-                  "Built to be used. Explore the latest release or try something new.",
-                  "Creados para usarse. Explora el último proyecto o prueba algo nuevo.",
-                )}
-              </p>
-              <div className="">
-                <ProjectCard />
-              </div>
-            </div>
-          </section>
-
-          {/* Basic horizontal loop */}
-          <section className="w-full mt-20 md:mt-20">
-            <div
-              style={{
-                height: "100px",
-                position: "relative",
-                overflow: "hidden",
-              }}
-            >
-              <LogoLoop
-                logos={techLogos}
-                speed={60}
-                direction="left"
-                logoHeight={60}
-                gap={60}
-                hoverSpeed={0}
-                scaleOnHover
-                fadeOut
-                fadeOutColor="#000000"
-                ariaLabel={t("Technologies I use", "Tecnologías que utilizo")}
+    <div className="relative font-sans">
+      <ScrollEffects />
+      <main className="mx-auto flex w-full max-w-6xl flex-col gap-28 px-5 pb-32 pt-20 sm:px-8 md:pl-28 md:pt-28 lg:pr-12">
+        {/* Hero */}
+        <section data-hero className="grid min-h-[min(88svh,820px)] items-center gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-12">
+          <div data-hero-copy className="order-2 min-w-0 lg:order-1">
+            <p className="font-mono text-sm text-signal">
+              <span className="text-muted">$</span> whoami
+            </p>
+            <h1 className="mt-4 text-[clamp(2.4rem,6.5vw,4.6rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-white">
+              Mario Uparela
+            </h1>
+            <div className="mt-3 text-[clamp(1.6rem,4vw,2.6rem)] font-bold leading-tight tracking-tight text-brand">
+              <TextType
+                key={language}
+                text={[
+                  t("Software architect", "Arquitecto de software"),
+                  t("Full-stack engineer", "Ingeniero full-stack"),
+                  t("Web developer", "Desarrollador web"),
+                ]}
+                typingSpeed={75}
+                pauseDuration={2500}
+                showCursor
+                cursorCharacter="_"
+                deletingSpeed={50}
+                cursorBlinkDuration={0.5}
+                className="min-h-[1.2em]"
               />
             </div>
-          </section>
-
-          {/* Section de desings */}
-          <section id="designs" className="w-full min-w-0 mt-20 scroll-mt-24">
-            <div className="w-full px-4 sm:px-6">
-              {/* <p className="mb-3 font-mono text-xs tracking-widest text-gray-400">{t("[ DESIGNS.DIR ]", "[ DISEÑOS.DIR ]")}</p> */}
-              <h2 className="mb-4 text-3xl font-bold text-gray-100 md:text-5xl">
-                {t("Designs", "Diseños")}
-              </h2>
-              <p className="mb-8 text-sm leading-relaxed text-gray-400">
-                {t(
-                  "Swipe through the designs and open a prototype to explore it yourself.",
-                  "Desliza para descubrir los diseños y abre un prototipo para explorarlo.",
-                )}
-              </p>
-              <div className="">
-                <DesignCard />
-              </div>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-gray-300">
+              {t(
+                "I design software end to end: the architecture, the data and the interface people use. Lately: MCP servers for AI agents, offline-first apps and AI data pipelines.",
+                "Diseño software de principio a fin: la arquitectura, los datos y la interfaz que la gente usa. Últimamente: servidores MCP para agentes de IA, apps offline-first y pipelines de datos con IA.",
+              )}
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a href="#projects" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand px-5 text-sm font-semibold text-white transition-colors hover:bg-blue-500">
+                {t("See projects", "Ver proyectos")} <ArrowDown size={16} aria-hidden="true" />
+              </a>
+              <a href="https://github.com/AkaMario" target="_blank" rel="noopener noreferrer" className={pillLink}>
+                <Github size={16} aria-hidden="true" /> GitHub
+              </a>
+              <a href="https://www.linkedin.com/in/mario-uparela-posada-18661632b/" target="_blank" rel="noopener noreferrer" className={pillLink}>
+                <Linkedin size={16} aria-hidden="true" /> LinkedIn
+              </a>
             </div>
-          </section>
+          </div>
+          <div data-hero-art className="order-1 min-w-0 lg:order-2">
+            <Tux3D />
+          </div>
+        </section>
 
-          <ContactSection />
+        {/* Proyectos */}
+        <section id="projects" className="w-full min-w-0 scroll-mt-24">
+          <div data-animate="fade-up">
+            <h2 className={sectionTitle}>{t("Projects", "Proyectos")}</h2>
+            <p className={sectionLead}>
+              {t(
+                "Built to be used. Explore the latest release or try something new.",
+                "Creados para usarse. Explora el último proyecto o prueba algo nuevo.",
+              )}
+            </p>
+          </div>
+          <ProjectCard />
+        </section>
 
-          {/* Section de footer */}
-          <section>
-            <footer>
-              <p className="text-sm text-muted-foreground">
-                © {new Date().getFullYear()} Mario Uparela.{" "}
-                {t("All rights reserved.", "Todos los derechos reservados.")}
-              </p>
-            </footer>
-          </section>
-        </main>
-      </div>
+        {/* Arquitectura */}
+        <ArchitectureSection />
+
+        {/* Tecnologías */}
+        <section className="w-full" aria-label={t("Technologies I use", "Tecnologías que utilizo")}>
+          <div style={{ height: "100px", position: "relative", overflow: "hidden" }}>
+            <LogoLoop
+              logos={techLogos}
+              speed={60}
+              direction="left"
+              logoHeight={52}
+              gap={60}
+              hoverSpeed={0}
+              scaleOnHover
+              fadeOut
+              fadeOutColor="#07080b"
+              ariaLabel={t("Technologies I use", "Tecnologías que utilizo")}
+            />
+          </div>
+        </section>
+
+        {/* Experiencia */}
+        <section
+          id="experience"
+          className="w-full min-w-0 scroll-mt-24"
+          aria-labelledby="experience-heading"
+        >
+          <div data-animate="fade-up">
+            <h2 id="experience-heading" className={sectionTitle}>{t("Experience", "Experiencia")}</h2>
+            <p className={sectionLead}>
+              {t("Where I've worked and studied, most recent first.", "Dónde he trabajado y estudiado, de lo más reciente a lo más antiguo.")}
+            </p>
+          </div>
+          <TimeLine />
+        </section>
+
+        {/* Diseños */}
+        <section id="designs" className="w-full min-w-0 scroll-mt-24">
+          <div data-animate="fade-up">
+            <h2 className={sectionTitle}>{t("Designs", "Diseños")}</h2>
+            <p className={sectionLead}>
+              {t(
+                "Swipe through the designs and open a prototype to explore it yourself.",
+                "Desliza para descubrir los diseños y abre un prototipo para explorarlo.",
+              )}
+            </p>
+          </div>
+          <DesignCard />
+        </section>
+
+        <ContactSection />
+
+        <footer className="border-t border-line pt-8 text-sm text-muted">
+          © {new Date().getFullYear()} Mario Uparela. {t("All rights reserved.", "Todos los derechos reservados.")}{" "}
+          <span className="block sm:inline">
+            {t("Tux by Larry Ewing and The GIMP. 3D model ", "Tux, de Larry Ewing y The GIMP. Modelo 3D ")}
+            <a href="https://sketchfab.com/3d-models/tux-157de95fa4014050a969a8361a83d366" target="_blank" rel="noopener noreferrer" className="underline decoration-line underline-offset-4 hover:text-gray-200">
+              &ldquo;Tux&rdquo;
+            </a>{" "}
+            {t("by Andy Cuccaro, ", "de Andy Cuccaro, ")}
+            <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" className="underline decoration-line underline-offset-4 hover:text-gray-200">
+              CC BY 4.0
+            </a>
+            .
+          </span>
+        </footer>
+      </main>
     </div>
   );
 }

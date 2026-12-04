@@ -23,7 +23,7 @@ export default function PortfolioWindowCard({
   const { t } = useLanguage();
   return (
     <article className={`${styles.window} ${featured ? styles.featured : ""}`}>
-      {featured && <p className={styles.featuredLabel}><span aria-hidden="true">★</span> {t("LATEST PROJECT", "PROYECTO MÁS RECIENTE")}</p>}
+      {featured && <p className={styles.featuredLabel}><span aria-hidden="true">★</span> {t("Featured project", "Proyecto destacado")}</p>}
       <div className={styles.preview}>
         <img src={image} alt={title} loading="lazy" />
       </div>

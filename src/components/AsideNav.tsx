@@ -1,21 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Mail } from "lucide-react";
+import { Briefcase, FolderGit2, Mail, Network, PenTool } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 import { cn } from "@/lib/utils";
-import { BookOpenSharp, Braces, Figma } from 'pixelarticons/react'
 
 const sections = [
-  { id: "experience", label: "Experience", Icon: BookOpenSharp },
-  { id: "projects", label: "Projects", Icon: Braces },
-  { id: "designs", label: "Designs", Icon: Figma },
+  { id: "projects", label: "Projects", Icon: FolderGit2 },
+  { id: "architecture", label: "Architecture", Icon: Network },
+  { id: "experience", label: "Experience", Icon: Briefcase },
+  { id: "designs", label: "Designs", Icon: PenTool },
   { id: "contact", label: "Contact", Icon: Mail },
 ];
 
 export default function AsideNav() {
   const { t } = useLanguage();
-  const labelFor = (id: string, label: string) => t(label, ({ experience: "Experiencia", projects: "Proyectos", designs: "Diseños", contact: "Contacto" })[id as "experience" | "projects" | "designs" | "contact"]);
+  const labelFor = (id: string, label: string) => t(label, ({ experience: "Experiencia", projects: "Proyectos", architecture: "Arquitectura", designs: "Diseños", contact: "Contacto" } as Record<string, string>)[id] ?? label);
   const [activeSection, setActiveSection] = useState("");
   const mobileNavRef = useRef<HTMLElement>(null);
 
@@ -84,7 +84,7 @@ export default function AsideNav() {
 
   return (
     <>
-      <nav aria-label={t("Section navigation", "Navegación por secciones")} className="fixed left-6 top-1/2 -translate-y-1/2 z-50 hidden md:flex flex-col gap-4 bg-gray-700/30 backdrop-blur-md rounded-l p-3">
+      <nav aria-label={t("Section navigation", "Navegación por secciones")} className="fixed left-5 top-1/2 -translate-y-1/2 z-50 hidden md:flex flex-col gap-2 rounded-2xl border border-line bg-panel/70 p-2 backdrop-blur-md">
         {sections.map(({ id, label, Icon }) => (
           <button
             key={id}
@@ -93,10 +93,10 @@ export default function AsideNav() {
             aria-current={activeSection === id ? "location" : undefined}
             onClick={() => scrollTo(id)}
             className={cn(
-              "p-3 rounded-l transition-all duration-300",
+              "rounded-xl p-3 transition-colors duration-300",
               activeSection === id
-                ? "bg-gray-600 text-white scale-110"
-                : "text-gray-400 hover:text-white hover:bg-white/10"
+                ? "bg-brand text-white"
+                : "text-muted hover:bg-white/10 hover:text-white"
             )}
             title={labelFor(id, label)}
             aria-label={labelFor(id, label)}
@@ -106,7 +106,7 @@ export default function AsideNav() {
         ))}
       </nav>
 
-      <nav ref={mobileNavRef} aria-label={t("Section navigation", "Navegación por secciones")} className="fixed bottom-0 left-0 right-0 z-50 flex md:hidden justify-around bg-gray-700/55 backdrop-blur-md border-t border-white/10 p-2 pb-3">
+      <nav ref={mobileNavRef} aria-label={t("Section navigation", "Navegación por secciones")} className="fixed bottom-0 left-0 right-0 z-50 flex md:hidden justify-around border-t border-line bg-panel/85 p-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md">
         {sections.map(({ id, label, Icon }) => (
           <button
             key={id}
@@ -115,10 +115,10 @@ export default function AsideNav() {
             aria-current={activeSection === id ? "location" : undefined}
             onClick={() => scrollTo(id)}
             className={cn(
-              "flex flex-col items-center gap-1 p-2 rounded-xl transition-all duration-300 min-w-16",
+              "flex min-w-14 flex-col items-center gap-1 rounded-xl p-2 transition-colors duration-300",
               activeSection === id
-                ? "text-blue-400"
-                : "text-gray-400 hover:text-white"
+                ? "text-brand"
+                : "text-muted hover:text-white"
             )}
           >
             <Icon className="w-5 h-5" />
