@@ -15,8 +15,23 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://marioupareladev.vercel.app"),
   title: "Mario Uparela · Software Architect",
-  description: "Portfolio of Mario Uparela, software architect and full-stack engineer. MCP servers for AI agents, offline-first apps and AI data pipelines.",
+  description: "Software architect and full-stack engineer. MCP servers for AI agents, offline-first apps and AI data pipelines.",
+  // The share image itself comes from app/opengraph-image.png and app/twitter-image.png.
+  openGraph: {
+    type: "website",
+    title: "Mario Uparela · Software Architect",
+    description: "Software architect and full-stack engineer. MCP servers for AI agents, offline-first apps and AI data pipelines.",
+    siteName: "Mario Uparela",
+    locale: "en_US",
+    alternateLocale: ["es_CO"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Mario Uparela · Software Architect",
+    description: "Software architect and full-stack engineer. MCP servers for AI agents, offline-first apps and AI data pipelines.",
+  },
 };
 
 export default function RootLayout({
