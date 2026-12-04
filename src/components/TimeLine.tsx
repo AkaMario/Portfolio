@@ -18,8 +18,8 @@ export default function TimeLine() {
   {
     title: t("Web Developer in fundacion universitaria Tecnologico Comfenalco", "Desarrollador web en la Fundación Universitaria Tecnológico Comfenalco"),
     subtitle: t("intern", "Practicante"),
-    description: t("I have worked as a project leader and software architect for the university, integrating new technologies and development approaches to improve the efficiency and quality of the institutions technology projects.", "He trabajado como líder de proyectos y arquitecto de software para la universidad, integrando nuevas tecnologías y enfoques de desarrollo para mejorar la eficiencia y la calidad de sus proyectos tecnológicos."),
-    date: '2026 - Present',
+    description: t("I worked as a project leader and software architect for the university, integrating new technologies and development approaches to improve the efficiency and quality of the institutions technology projects.", "Trabajé como líder de proyectos y arquitecto de software para la universidad, integrando nuevas tecnologías y enfoques de desarrollo para mejorar la eficiencia y la calidad de sus proyectos tecnológicos."),
+    date: '2026 - 2026',
     type: 'work',
 
   },
@@ -33,8 +33,8 @@ export default function TimeLine() {
   {
     title: t("Systems Engineering", "Ingeniería de Sistemas"),
     subtitle: t("University foundation Tecnologico Comfenalco", "Fundación Universitaria Tecnológico Comfenalco"),
-    description: t("in progress", "En curso"),
-    date: '2025 - Present',
+    description: t("Completed", "Finalizado"),
+    date: '2025 - 2026',
     type: 'education',
   },
   {

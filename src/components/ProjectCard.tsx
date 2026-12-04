@@ -20,6 +20,16 @@ function ProjectCard() {
       demo: "https://emprender-gratis.vercel.app/",
     },
     {
+      titulo: "envdb",
+      descripcion: t("An MCP server and Zed extension that lets AI agents explore the databases in your .env: tables, schemas, rows and read-only SQL.", "Un servidor MCP y extensión de Zed que permite a los agentes de IA explorar las bases de datos de tu .env: tablas, esquemas, filas y SQL en solo lectura."),
+      cta: t("Download it", "Descárgalo"),
+      tecnologias: ["Python", "Rust", "MCP", "Zed", "PostgreSQL", "MySQL", "SQLite"],
+      imagen: "/envdb.png",
+      video: undefined,
+      github: "https://github.com/AkaMario/envdb",
+      demo: "https://pypi.org/project/envdb/",
+    },
+    {
       titulo: "Urbanest IA",
       descripcion: t("An AI-powered platform for finding and comparing real estate investments.", "Una plataforma con IA para buscar y comparar inversiones inmobiliarias."),
       cta: t("Watch it in action", "Mírala en acción"),
@@ -47,6 +57,7 @@ function ProjectCard() {
       github: "https://github.com/AkaMario/LexBattle",
       demo: "https://akamario.github.io/LexBattle/",
     },
+    /* Oculto por ahora (no eliminar):
     {
       titulo: t("Graphing method calculator", "Calculadora del método gráfico"),
       descripcion: t("Solve linear equations and explore their graphs in one place.", "Resuelve ecuaciones lineales y explora sus gráficas en un solo lugar."),
@@ -57,6 +68,7 @@ function ProjectCard() {
       github: "https://github.com/AkaMario/Metodo-grafico",
       demo: "https://akamario.github.io/Metodo-grafico/",
     },
+    */
 
     {
       titulo: "DNAMYK",
