@@ -87,10 +87,10 @@ const techLogos = [
 export default function Home() {
   const { language, t } = useLanguage();
   const domains = [
-    { Icon: Network, name: t("Software architecture", "Arquitectura de software"), what: "envdb · MCP · offline-first", href: "#architecture" },
-    { Icon: ShieldCheck, name: t("Cybersecurity", "Ciberseguridad"), what: t("Doppel · anti-phishing", "Doppel · anti-phishing"), href: "#projects" },
-    { Icon: Terminal, name: "Linux", what: "Fedora · bash · usb-multiboot", href: "https://github.com/AkaMario/usb-multiboot" },
-    { Icon: Code2, name: t("Development", "Desarrollo"), what: "TypeScript · Python · Rust", href: "#projects" },
+    { Icon: Network, name: t("Software architecture", "Arquitectura de software"), what: "envdb · MCP", href: "#architecture" },
+    { Icon: ShieldCheck, name: t("Cybersecurity", "Ciberseguridad"), what: "Doppel · anti-phishing", href: "#projects" },
+    { Icon: Terminal, name: "Linux", what: "Fedora · bash", href: "https://github.com/AkaMario/usb-multiboot" },
+    { Icon: Code2, name: t("Development", "Desarrollo"), what: "TypeScript · Python", href: "#projects" },
   ];
   return (
     <div className="relative font-sans">
@@ -161,7 +161,7 @@ export default function Home() {
                     </span>
                     <span className="min-w-0">
                       <span className="block text-sm font-semibold text-foreground">{name}</span>
-                      <span className="block truncate font-mono text-[11.5px] text-muted">{what}</span>
+                      <span className="block truncate font-mono text-xs text-muted">{what}</span>
                     </span>
                   </a>
                 </li>
