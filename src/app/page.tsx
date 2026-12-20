@@ -141,7 +141,7 @@ export default function Home() {
                 className="min-h-[1.3em]"
               />
             </div>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#c3c8b8]">
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#c2c8d3]">
               {t(
                 "I design software end to end: the architecture, the data and the interface people use. Secure by default, built to run anywhere, shipped from a Linux terminal.",
                 "Diseño software de principio a fin: la arquitectura, los datos y la interfaz que la gente usa. Seguro por defecto, hecho para correr en cualquier parte y publicado desde una terminal Linux.",
@@ -157,7 +157,7 @@ export default function Home() {
                 {domains.map((d) => (
                   <li key={d.perm + d.name}>
                     <a href={d.href} className="group grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 px-4 py-1.5 transition-colors hover:bg-white/[0.04] sm:grid-cols-[auto_9.5rem_minmax(0,1fr)]">
-                      <span className="text-[#5d6450]">{d.perm}</span>
+                      <span className="text-[#556070]">{d.perm}</span>
                       <span className="font-semibold text-foreground group-hover:text-brand">{d.name}</span>
                       <span className="col-span-2 truncate text-muted sm:col-span-1">{d.what}</span>
                     </a>
@@ -227,7 +227,7 @@ export default function Home() {
               hoverSpeed={0}
               scaleOnHover
               fadeOut
-              fadeOutColor="#090a08"
+              fadeOutColor="#08090c"
               ariaLabel={t("Technologies I use", "Tecnologías que utilizo")}
             />
           </div>

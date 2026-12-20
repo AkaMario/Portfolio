@@ -97,7 +97,7 @@ export default function AsideNav() {
     <nav
       ref={mobileNavRef}
       aria-label={t("Section navigation", "Navegación por secciones")}
-      className="fixed inset-x-0 bottom-0 z-50 flex h-11 items-stretch border-t border-line-strong bg-[#0b0d09]/95 pb-[env(safe-area-inset-bottom)] font-mono text-[12px] backdrop-blur-sm"
+      className="fixed inset-x-0 bottom-0 z-50 flex h-11 items-stretch border-t border-line-strong bg-[#0a0c10]/95 pb-[env(safe-area-inset-bottom)] font-mono text-[12px] backdrop-blur-sm"
     >
       <button
         type="button"

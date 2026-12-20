@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import FaultyTerminal from "./reactbits/FaultyTerminal";
 
-// Full-page background: React Bits' FaultyTerminal, tinted phosphor lime and
+// Full-page background: React Bits' FaultyTerminal, tinted Fedora blue and
 // kept dim so it reads as a live console behind the content, not decoration.
 export default function TerminalBackground() {
   const [still, setStill] = useState(false);
@@ -52,7 +52,7 @@ export default function TerminalBackground() {
         chromaticAberration={0}
         dither={0}
         curvature={0.12}
-        tint="#9fd53a"
+        tint="#51a2da"
         mouseReact={false}
         clickEffect="none"
         pageLoadAnimation
@@ -63,7 +63,7 @@ export default function TerminalBackground() {
       />
       {/* A veil that darkens as you scroll, plus a fixed vignette on the reading column. */}
       <div ref={veilRef} className="absolute inset-0 bg-background" style={{ opacity: 0.35 }} />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_35%_50%,rgb(9_10_8/0.6)_0%,transparent_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_35%_50%,rgb(8_9_12/0.6)_0%,transparent_100%)]" />
     </div>
   );
 }

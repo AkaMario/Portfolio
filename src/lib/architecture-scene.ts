@@ -34,7 +34,7 @@ const FLOORS: { y: number; from: number; at: [number, number] }[] = [
 ];
 
 const LABEL_LIFT: Partial<Record<NodeId, number>> = { agent: 1.5, guard: 0.75, ext: 0.6, mcp: 0.12 };
-const ACCENT: Record<NodeId, number> = { pg: 0x4f8cff, my: 0xf29111, sq: 0x44c2e0, env: 0x9fb4ff, guard: 0xffb224, mcp: 0xb6f23c, ext: 0xdea584, agent: 0xffb224 };
+const ACCENT: Record<NodeId, number> = { pg: 0x4f8cff, my: 0xf29111, sq: 0x44c2e0, env: 0x9fb4ff, guard: 0xffb224, mcp: 0x51a2da, ext: 0xdea584, agent: 0xffb224 };
 
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 
@@ -83,10 +83,10 @@ export function createArchitectureScene({ THREE, RoundedBoxGeometry, RoomEnviron
   const sun = new THREE.DirectionalLight(0xffffff, 1.7);
   sun.position.set(5, 10, 6);
   scene.add(sun);
-  const back = new THREE.DirectionalLight(0xb6f23c, 0.9);
+  const back = new THREE.DirectionalLight(0x51a2da, 0.9);
   back.position.set(-6, 4, -6);
   scene.add(back);
-  const coreLight = new THREE.PointLight(0xb6f23c, 0, 10);
+  const coreLight = new THREE.PointLight(0x51a2da, 0, 10);
   coreLight.position.set(0, 3.6, 1.6);
   scene.add(coreLight);
 
@@ -100,7 +100,7 @@ export function createArchitectureScene({ THREE, RoundedBoxGeometry, RoomEnviron
   const groundTex = keep(blueprint(THREE, renderer));
   const glassTex = keep(glassFloor(THREE, renderer));
 
-  const BLUE = 0xb6f23c;
+  const BLUE = 0x51a2da;
 
   // Ground: blueprint plan with the building's footprint, plus a soft contact shadow.
   const ground = new THREE.Mesh(keep(new THREE.PlaneGeometry(26, 26)), keep(new THREE.MeshBasicMaterial({ map: groundTex, transparent: true, depthWrite: false })));
@@ -137,7 +137,7 @@ export function createArchitectureScene({ THREE, RoundedBoxGeometry, RoomEnviron
   const nodeBottom: Partial<Record<NodeId, number>> = {};
 
   // A row of status LEDs on a front face: one instanced mesh per piece.
-  const ledColors = [new THREE.Color(0xffb224), new THREE.Color(0xb6f23c), new THREE.Color(0xffb547), new THREE.Color(0x10141c)];
+  const ledColors = [new THREE.Color(0xffb224), new THREE.Color(0x51a2da), new THREE.Color(0xffb547), new THREE.Color(0x10141c)];
   const ledRow = (count: number, origin: Vec3, solids: ThreeNS.Material[]) => {
     const mat = keep(new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, toneMapped: false }));
     const leds = new THREE.InstancedMesh(ledGeo, mat, count);
@@ -382,7 +382,7 @@ export function createArchitectureScene({ THREE, RoundedBoxGeometry, RoomEnviron
   });
 
   // Cable bundle up the back corner: grows with the building.
-  const cableColors = [0xb6f23c, 0xffb224, 0xffb547];
+  const cableColors = [0x51a2da, 0xffb224, 0xffb547];
   const cables = cableColors.map((col, i) => {
     const pts: ThreeNS.Vector3[] = [];
     for (let k = 0; k <= 24; k++) {
@@ -413,7 +413,7 @@ export function createArchitectureScene({ THREE, RoundedBoxGeometry, RoomEnviron
   const haloGeo = keep(new THREE.SphereGeometry(0.22, 16, 12));
   const downMat = keep(new THREE.MeshBasicMaterial({ color: 0xbcd2ff, transparent: true, toneMapped: false }));
   const upMat = keep(new THREE.MeshBasicMaterial({ color: 0xffb224, transparent: true, toneMapped: false }));
-  const haloMat = keep(new THREE.MeshBasicMaterial({ color: 0xb6f23c, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+  const haloMat = keep(new THREE.MeshBasicMaterial({ color: 0x51a2da, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
   const RADIAL = 10;
   const pipes = PIPES.map(([from, to, at], idx) => {
     const a = nodePos[from], b = nodePos[to];

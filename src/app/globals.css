@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 /*
- * Phosphor console palette. One accent (phosphor lime) for "live / selected",
+ * Fedora console palette. One accent (Fedora blue) for "live / selected",
  * one warning colour (amber) for security notes. Square corners and hairlines
  * everywhere: it should read like a terminal session, not a SaaS landing page.
  */
 :root {
-  --background: #090a08;
-  --foreground: #e4e7dc;
-  --panel: #0e100c;
-  --line: #262a21;
-  --line-strong: #3a4030;
-  --muted: #8f9683;
-  --brand: #b6f23c;
-  --brand-ink: #0b0d06;
+  --background: #08090c;
+  --foreground: #e6e9ef;
+  --panel: #0d1016;
+  --line: #1f2530;
+  --line-strong: #333c4b;
+  --muted: #8b94a5;
+  --brand: #51a2da;
+  --brand-ink: #07111c;
   --signal: #ffb224;
   --alert: #ff5c3a;
 }
@@ -57,7 +57,7 @@ body {
 /* A panel that sits over the live terminal background: opaque enough to read. */
 .term-panel {
   border: 1px solid var(--line);
-  background: rgb(12 14 10 / 0.86);
+  background: rgb(12 14 19 / 0.86);
   backdrop-filter: blur(3px);
 }
 
@@ -67,7 +67,7 @@ body {
   align-items: center;
   gap: 0.5rem;
   border: 1px solid var(--line-strong);
-  background: rgb(12 14 10 / 0.8);
+  background: rgb(12 14 19 / 0.8);
   padding: 0 1rem;
   font-family: var(--font-jetbrains), monospace;
   font-size: 0.8125rem;
@@ -77,7 +77,7 @@ body {
 }
 .term-btn:hover { border-color: var(--brand); color: var(--brand); }
 .term-btn-primary { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
-.term-btn-primary:hover { background: #cbff5c; color: var(--brand-ink); }
+.term-btn-primary:hover { background: #6fb4e4; color: var(--brand-ink); }
 
 @keyframes caret {
   50% { opacity: 0; }

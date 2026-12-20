@@ -55,7 +55,7 @@ export default function StackSection() {
         </pre>
       ),
       link: { label: t("See envdb built layer by layer", "Ver envdb capa por capa"), href: "#architecture" },
-      color: "rgba(182, 242, 60, 0.5)",
+      color: "rgba(81, 162, 218, 0.5)",
     },
     {
       tag: "02",
@@ -79,7 +79,7 @@ export default function StackSection() {
         </div>
       ),
       link: { label: t("Doppel on GitHub", "Doppel en GitHub"), href: "https://github.com/AkaMario/Dopple" },
-      color: "rgba(182, 242, 60, 0.5)",
+      color: "rgba(81, 162, 218, 0.5)",
     },
     {
       tag: "03",
@@ -102,7 +102,7 @@ export default function StackSection() {
         </pre>
       ),
       link: { label: t("usb-multiboot on GitHub", "usb-multiboot en GitHub"), href: "https://github.com/AkaMario/usb-multiboot" },
-      color: "rgba(182, 242, 60, 0.5)",
+      color: "rgba(81, 162, 218, 0.5)",
     },
     {
       tag: "04",
@@ -133,7 +133,7 @@ export default function StackSection() {
         </pre>
       ),
       link: { label: t("See the projects", "Ver los proyectos"), href: "#projects" },
-      color: "rgba(182, 242, 60, 0.5)",
+      color: "rgba(81, 162, 218, 0.5)",
     },
   ];
 
@@ -160,11 +160,11 @@ export default function StackSection() {
             borderGlow={0.35}
             flare={false}
             className="flex flex-col !p-6 sm:!p-7"
-            style={{ borderRadius: 0, ["--spotlight-card-surface" as string]: "rgb(12 14 10 / 0.9)", ["--spotlight-card-border" as string]: "var(--line)" }}
+            style={{ borderRadius: 0, ["--spotlight-card-surface" as string]: "rgb(12 14 19 / 0.9)", ["--spotlight-card-border" as string]: "var(--line)" }}
           >
             <p className="font-mono text-xs text-muted/80">{layer.tag} · {layer.path}</p>
             <h3 className="mt-4 font-mono text-2xl font-bold tracking-tight text-foreground">{layer.title}</h3>
-            <p className="mt-2 leading-relaxed text-[#c3c8b8]">{layer.claim}</p>
+            <p className="mt-2 leading-relaxed text-[#c2c8d3]">{layer.claim}</p>
             <ul className="mt-4 space-y-1.5 text-[15px] text-muted">
               {layer.evidence.map((item) => (
                 <li key={item} className="flex gap-2">

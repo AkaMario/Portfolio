@@ -76,7 +76,7 @@ export function rackFront(THREE: typeof ThreeNS, renderer: ThreeNS.WebGLRenderer
     g.fillStyle = "#222a39";
     g.fillRect(x + 4, 30, 36, 112);
     for (let y = 40; y < 132; y += 8) { g.fillStyle = "#0e131c"; g.fillRect(x + 8, y, 28, 3); }
-    g.fillStyle = i % 3 === 0 ? "#ffb224" : "#b6f23c";
+    g.fillStyle = i % 3 === 0 ? "#ffb224" : "#51a2da";
     g.fillRect(x + 8, 134, 6, 4);
   }
   // Vent slots.
@@ -87,7 +87,7 @@ export function rackFront(THREE: typeof ThreeNS, renderer: ThreeNS.WebGLRenderer
   // Control panel.
   g.fillStyle = "#0c1018";
   g.fillRect(350, 26, 144, 210);
-  g.fillStyle = "#b6f23c";
+  g.fillStyle = "#51a2da";
   g.fillRect(360, 40, 124, 3);
   g.fillStyle = "rgba(255,255,255,0.75)";
   g.font = "600 22px ui-monospace, monospace";
@@ -126,7 +126,7 @@ export function blueprint(THREE: typeof ThreeNS, renderer: ThreeNS.WebGLRenderer
   const cell = S / 32;
   for (let i = 0; i <= 32; i++) {
     const major = i % 4 === 0;
-    g.strokeStyle = major ? "rgba(182,242,60,0.32)" : "rgba(182,242,60,0.09)";
+    g.strokeStyle = major ? "rgba(81,162,218,0.32)" : "rgba(81,162,218,0.09)";
     g.lineWidth = major ? 2 : 1;
     g.beginPath(); g.moveTo(i * cell, 0); g.lineTo(i * cell, S); g.stroke();
     g.beginPath(); g.moveTo(0, i * cell); g.lineTo(S, i * cell); g.stroke();
@@ -157,13 +157,13 @@ export function blueprint(THREE: typeof ThreeNS, renderer: ThreeNS.WebGLRenderer
 export function glassFloor(THREE: typeof ThreeNS, renderer: ThreeNS.WebGLRenderer) {
   const W = 512, H = 256;
   const [c, g] = canvas(W, H);
-  g.fillStyle = "rgba(40,52,30,0.55)";
+  g.fillStyle = "rgba(30,45,75,0.55)";
   g.fillRect(0, 0, W, H);
-  g.strokeStyle = "rgba(190,230,120,0.3)";
+  g.strokeStyle = "rgba(140,190,235,0.3)";
   g.lineWidth = 1;
   for (let x = 0; x <= W; x += 32) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
   for (let y = 0; y <= H; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
-  g.strokeStyle = "rgba(200,240,130,0.7)";
+  g.strokeStyle = "rgba(160,205,240,0.7)";
   g.lineWidth = 6;
   g.strokeRect(3, 3, W - 6, H - 6);
   const tex = finish(THREE, c, renderer);
