@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUp, Briefcase, FolderGit2, Github, Mail, Network, PenTool } from "lucide-react";
+import { ArrowUp, Briefcase, FolderGit2, Github, Mail, Network } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 import Dock, { type DockItemData } from "./reactbits/Dock";
 
@@ -11,7 +11,7 @@ const sections = [
   { id: "projects", label: "Projects", es: "Proyectos", Icon: FolderGit2 },
   { id: "architecture", label: "Architecture", es: "Arquitectura", Icon: Network },
   { id: "experience", label: "Experience", es: "Experiencia", Icon: Briefcase },
-  { id: "designs", label: "Designs", es: "Diseños", Icon: PenTool },
+  // { id: "designs", label: "Designs", es: "Diseños", Icon: PenTool }, // sección oculta
   { id: "contact", label: "Contact", es: "Contacto", Icon: Mail },
 ];
 

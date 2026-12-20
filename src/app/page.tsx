@@ -31,7 +31,7 @@ import {
 import ContactSection from "@/components/ContactSection";
 import SectionHeading from "@/components/SectionHeading";
 import DecryptedText from "@/components/reactbits/DecryptedText";
-import DesignCard from "@/components/DesingCard";
+// import DesignCard from "@/components/DesingCard"; // sección de diseños oculta
 
 export const AzureIcon = () => (
   <svg
@@ -246,7 +246,8 @@ export default function Home() {
           <TimeLine />
         </section>
 
-        {/* Diseños */}
+        {/* Diseños: oculto por ahora (no eliminar). Para mostrarlo, descomenta este bloque,
+            el import de DesignCard y la entrada "designs" del navbar en AsideNav.
         <section id="designs" className="w-full min-w-0 scroll-mt-24">
           <SectionHeading
             index="04"
@@ -260,6 +261,7 @@ export default function Home() {
           />
           <DesignCard />
         </section>
+        */}
 
         <ContactSection />
 
