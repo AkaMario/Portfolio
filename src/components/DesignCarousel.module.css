@@ -29,7 +29,8 @@
 @media (min-width: 640px) {
   .slide > article { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; }
   .slide > article > div:first-child { margin: 0; border-bottom: 0; border-right: 1px solid var(--line); align-self: stretch; }
-  .slide img { height: 300px; }
+  .slide img { height: 100%; min-height: 300px; }
+  .slide > article > div:last-child { padding: 32px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .indicator span { transition: none; }

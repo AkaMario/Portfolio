@@ -102,7 +102,7 @@ export default function AsideNav() {
       <button
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
-        className="flex shrink-0 items-center bg-brand px-3 font-bold text-brand-ink"
+        className="flex shrink-0 items-center border-r border-line-strong px-3 font-bold text-foreground hover:text-brand"
         aria-label={t("Back to top", "Volver arriba")}
       >
         <span className="sm:hidden">~</span><span className="hidden sm:inline">[mario]</span>

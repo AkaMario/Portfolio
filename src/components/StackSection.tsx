@@ -21,7 +21,7 @@ interface Layer {
 function Stat({ to, decimals = 0, suffix = "", label }: { to: number; decimals?: number; suffix?: string; label: string }) {
   return (
     <div className="border border-line px-3 py-2">
-      <p className="font-mono text-2xl font-bold text-foreground">
+      <p className="font-mono text-xl font-semibold text-foreground">
         <CountUp to={to} decimals={decimals} suffix={suffix} duration={1.6} separator="," />
       </p>
       <p className="mt-0.5 text-xs leading-snug text-muted">{label}</p>
@@ -48,14 +48,14 @@ export default function StackSection() {
       ],
       extra: (
         <pre className="mt-5 overflow-x-auto border border-line bg-black/50 p-3 font-mono text-[11px] [scrollbar-width:none] sm:text-[12px] leading-relaxed text-muted">
-          <span className="text-foreground">agent</span> ─stdio─▶ <span className="text-brand">envdb</span>{"\n"}
+          <span className="text-foreground">agent</span> ─stdio─▶ <span className="text-foreground">envdb</span>{"\n"}
           {"               "}├─ {t("read-only guard", "guardia de solo lectura")}{"\n"}
           {"               "}├─ {t("row cap", "límite de filas")}{"\n"}
           {"               "}└─ postgres | mysql | sqlite
         </pre>
       ),
       link: { label: t("See envdb built layer by layer", "Ver envdb capa por capa"), href: "#architecture" },
-      color: "rgba(182, 242, 60, 0.35)",
+      color: "rgba(182, 242, 60, 0.5)",
     },
     {
       tag: "02",
@@ -79,7 +79,7 @@ export default function StackSection() {
         </div>
       ),
       link: { label: t("Doppel on GitHub", "Doppel en GitHub"), href: "https://github.com/AkaMario/Dopple" },
-      color: "rgba(255, 178, 36, 0.35)",
+      color: "rgba(182, 242, 60, 0.5)",
     },
     {
       tag: "03",
@@ -96,13 +96,13 @@ export default function StackSection() {
       ],
       extra: (
         <pre className="mt-5 overflow-x-auto border border-line bg-black/50 p-3 font-mono text-[11px] [scrollbar-width:none] sm:text-[12px] leading-relaxed text-muted">
-          <span className="text-brand">$</span> ./multiboot.sh list{"\n"}
-          <span className="text-brand">$</span> ./multiboot.sh install /dev/sdX{"\n"}
-          <span className="text-brand">$</span> ./multiboot.sh add live kali-linux-*.iso
+          <span className="text-line-strong">$</span> ./multiboot.sh list{"\n"}
+          <span className="text-line-strong">$</span> ./multiboot.sh install /dev/sdX{"\n"}
+          <span className="text-line-strong">$</span> ./multiboot.sh add live kali-linux-*.iso
         </pre>
       ),
       link: { label: t("usb-multiboot on GitHub", "usb-multiboot en GitHub"), href: "https://github.com/AkaMario/usb-multiboot" },
-      color: "rgba(182, 242, 60, 0.35)",
+      color: "rgba(182, 242, 60, 0.5)",
     },
     {
       tag: "04",
@@ -127,13 +127,13 @@ export default function StackSection() {
             ["lexbattle", "react · supabase"],
           ].map(([name, stack]) => (
             <span key={name} className="block">
-              <span className="text-brand">{name.padEnd(11, " ")}</span>{stack}
+              <span className="text-foreground">{name.padEnd(11, " ")}</span>{stack}
             </span>
           ))}
         </pre>
       ),
       link: { label: t("See the projects", "Ver los proyectos"), href: "#projects" },
-      color: "rgba(228, 231, 220, 0.25)",
+      color: "rgba(182, 242, 60, 0.5)",
     },
   ];
 
@@ -155,22 +155,20 @@ export default function StackSection() {
           <SpotlightCard
             key={layer.tag}
             spotlightColor={layer.color}
-            intensity={0.5}
-            spotlightSize={320}
-            borderGlow={0.9}
+            intensity={0.18}
+            spotlightSize={360}
+            borderGlow={0.35}
+            flare={false}
             className="flex flex-col !p-6 sm:!p-7"
             style={{ borderRadius: 0, ["--spotlight-card-surface" as string]: "rgb(12 14 10 / 0.9)", ["--spotlight-card-border" as string]: "var(--line)" }}
           >
-            <p className="flex items-center justify-between font-mono text-xs text-muted">
-              <span>[{layer.tag}] {layer.path}</span>
-              <span className="text-line-strong">drwxr-x---</span>
-            </p>
+            <p className="font-mono text-xs text-muted/80">{layer.tag} · {layer.path}</p>
             <h3 className="mt-4 font-mono text-2xl font-bold tracking-tight text-foreground">{layer.title}</h3>
             <p className="mt-2 leading-relaxed text-[#c3c8b8]">{layer.claim}</p>
-            <ul className="mt-4 space-y-1.5 font-mono text-[13px] text-muted">
+            <ul className="mt-4 space-y-1.5 text-[15px] text-muted">
               {layer.evidence.map((item) => (
                 <li key={item} className="flex gap-2">
-                  <span aria-hidden="true" className="text-brand">├─</span>
+                  <span aria-hidden="true" className="font-mono text-line-strong">—</span>
                   <span>{item}</span>
                 </li>
               ))}

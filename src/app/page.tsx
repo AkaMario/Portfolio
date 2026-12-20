@@ -101,12 +101,12 @@ export default function Home() {
         <section data-hero className="grid min-h-[min(90svh,860px)] items-center gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-14">
           <div data-hero-copy className="min-w-0">
             <p className="font-mono text-sm text-muted">
-              <span className="text-brand">mario@arch</span>:<span className="text-signal">~</span>$ whoami
+              mario@arch:~$ whoami
             </p>
             <h1 className="mt-5 font-mono text-[clamp(2.6rem,7.5vw,5.6rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.06em] text-foreground">
               <DecryptedText
                 text="Mario"
-                animateOn="inViewHover"
+                animateOn="view"
                 sequential
                 speed={45}
                 characters="ABCDEF0123456789#$%&"
@@ -115,7 +115,7 @@ export default function Home() {
               <br />
               <DecryptedText
                 text="Uparela"
-                animateOn="inViewHover"
+                animateOn="view"
                 sequential
                 speed={45}
                 characters="ABCDEF0123456789#$%&"
@@ -151,15 +151,15 @@ export default function Home() {
             {/* The four areas, as a directory listing. */}
             <div className="term-panel mt-8 max-w-xl font-mono text-[13px]">
               <p className="border-b border-line px-4 py-2 text-muted">
-                <span className="text-brand">$</span> ls -l ~/
+                $ ls -l ~/
               </p>
               <ul className="py-1">
                 {domains.map((d) => (
                   <li key={d.perm + d.name}>
-                    <a href={d.href} className="group grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 px-4 py-1.5 transition-colors hover:bg-brand hover:text-brand-ink sm:grid-cols-[auto_9.5rem_minmax(0,1fr)]">
-                      <span className="text-[#5d6450] group-hover:text-brand-ink">{d.perm}</span>
-                      <span className="font-bold text-brand group-hover:text-brand-ink">{d.name}</span>
-                      <span className="col-span-2 truncate text-muted group-hover:text-brand-ink sm:col-span-1">{d.what}</span>
+                    <a href={d.href} className="group grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 px-4 py-1.5 transition-colors hover:bg-white/[0.04] sm:grid-cols-[auto_9.5rem_minmax(0,1fr)]">
+                      <span className="text-[#5d6450]">{d.perm}</span>
+                      <span className="font-semibold text-foreground group-hover:text-brand">{d.name}</span>
+                      <span className="col-span-2 truncate text-muted sm:col-span-1">{d.what}</span>
                     </a>
                   </li>
                 ))}
@@ -182,7 +182,7 @@ export default function Home() {
             <div className="term-panel mx-auto max-w-[300px] sm:max-w-[420px]">
               <p className="flex items-center justify-between border-b border-line px-3 py-2 font-mono text-[11px] text-muted">
                 <span>tux.glb</span>
-                <span className="text-brand">● {t("running", "en ejecución")}</span>
+                <span>● {t("running", "en ejecución")}</span>
               </p>
               <div className="p-4">
                 <Tux3D />
