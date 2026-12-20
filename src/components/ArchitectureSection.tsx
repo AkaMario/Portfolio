@@ -5,6 +5,7 @@ import type * as ThreeNS from "three";
 import { useLanguage } from "./LanguageProvider";
 import { NODES, type NodeId } from "@/lib/architecture-scene";
 import styles from "./ArchitectureSection.module.css";
+import SectionHeading from "./SectionHeading";
 
 const STEPS: { from: number; title: [string, string]; text: [string, string] }[] = [
   { from: 0, title: ["Foundations: your databases", "Cimientos: tus bases de datos"], text: ["PostgreSQL, MySQL/MariaDB and SQLite are the ground floor. envdb speaks to all three through one interface.", "PostgreSQL, MySQL/MariaDB y SQLite son la planta baja. envdb habla con las tres a través de una sola interfaz."] },
@@ -151,17 +152,17 @@ export default function ArchitectureSection() {
 
   return (
     <section id="architecture" aria-labelledby="architecture-heading" className="w-full min-w-0 scroll-mt-24">
-      <div data-animate="fade-up" className="max-w-2xl">
-        <h2 id="architecture-heading" className="text-3xl font-extrabold tracking-tight text-gray-100 md:text-5xl">
-          {t("Architecture first", "La arquitectura primero")}
-        </h2>
-        <p className="mt-4 text-base leading-relaxed text-muted">
-          {t(
-            "envdb, built floor by floor. Keep scrolling and watch the system go up, from the databases to the AI agents.",
-            "envdb, construido piso por piso. Sigue bajando y mira cómo se levanta el sistema, desde las bases de datos hasta los agentes de IA.",
-          )}
-        </p>
-      </div>
+      <SectionHeading
+        id="architecture-heading"
+        index="03"
+        path="~/envdb"
+        command="make build"
+        title={t("Architecture first", "La arquitectura primero")}
+        lead={t(
+          "envdb, built floor by floor. Keep scrolling and watch the system go up, from the databases to the AI agents.",
+          "envdb, construido piso por piso. Sigue bajando y mira cómo se levanta el sistema, desde las bases de datos hasta los agentes de IA.",
+        )}
+      />
 
       <div ref={trackRef} className={still ? styles.trackStill : styles.track}>
         <div className={styles.sticky}>

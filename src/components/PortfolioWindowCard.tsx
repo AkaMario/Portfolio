@@ -41,8 +41,8 @@ export default function PortfolioWindowCard({
 
   return (
     <article className={`${styles.window} ${featured ? styles.featured : ""}`}>
-      {featured && <p className={styles.featuredLabel}><span aria-hidden="true">★</span> {t("Featured project", "Proyecto destacado")}</p>}
-      <div className={styles.preview}>
+      {featured && <p className={styles.featuredLabel}><span aria-hidden="true">▲</span> {t("Featured: latest release", "Destacado: último lanzamiento")}</p>}
+      <div className={styles.preview} data-path={`~/${kind === "design" ? "designs" : "projects"}/${title.toLowerCase().replace(/\s+/g, "-")}`}>
         <img src={image} alt={title} loading="lazy" />
       </div>
       <div className={styles.body}>

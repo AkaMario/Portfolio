@@ -1,21 +1,32 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Briefcase, FolderGit2, Mail, Network, PenTool } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 import { cn } from "@/lib/utils";
 
+// Rendered as a tmux status line: numbered windows, the current one marked "*".
 const sections = [
-  { id: "projects", label: "Projects", Icon: FolderGit2 },
-  { id: "architecture", label: "Architecture", Icon: Network },
-  { id: "experience", label: "Experience", Icon: Briefcase },
-  { id: "designs", label: "Designs", Icon: PenTool },
-  { id: "contact", label: "Contact", Icon: Mail },
+  { id: "projects", label: "projects", es: "proyectos" },
+  { id: "stack", label: "stack", es: "stack" },
+  { id: "architecture", label: "architecture", es: "arquitectura" },
+  { id: "experience", label: "experience", es: "experiencia" },
+  { id: "designs", label: "designs", es: "diseños" },
+  { id: "contact", label: "contact", es: "contacto" },
 ];
 
+function Clock() {
+  const [now, setNow] = useState("");
+  useEffect(() => {
+    const tick = () => setNow(new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }));
+    tick();
+    const id = window.setInterval(tick, 15000);
+    return () => window.clearInterval(id);
+  }, []);
+  return <span suppressHydrationWarning>{now}</span>;
+}
+
 export default function AsideNav() {
-  const { t } = useLanguage();
-  const labelFor = (id: string, label: string) => t(label, ({ experience: "Experiencia", projects: "Proyectos", architecture: "Arquitectura", designs: "Diseños", contact: "Contacto" } as Record<string, string>)[id] ?? label);
+  const { t, language, toggleLanguage } = useLanguage();
   const [activeSection, setActiveSection] = useState("");
   const mobileNavRef = useRef<HTMLElement>(null);
 
@@ -83,49 +94,56 @@ export default function AsideNav() {
   };
 
   return (
-    <>
-      <nav aria-label={t("Section navigation", "Navegación por secciones")} className="fixed left-5 top-1/2 -translate-y-1/2 z-50 hidden md:flex flex-col gap-2 rounded-2xl border border-line bg-panel/70 p-2 backdrop-blur-md">
-        {sections.map(({ id, label, Icon }) => (
-          <button
-            key={id}
-            type="button"
-            aria-controls={id}
-            aria-current={activeSection === id ? "location" : undefined}
-            onClick={() => scrollTo(id)}
-            className={cn(
-              "rounded-xl p-3 transition-colors duration-300",
-              activeSection === id
-                ? "bg-brand text-white"
-                : "text-muted hover:bg-white/10 hover:text-white"
-            )}
-            title={labelFor(id, label)}
-            aria-label={labelFor(id, label)}
-          >
-            <Icon className="w-5 h-5" />
-          </button>
-        ))}
-      </nav>
-
-      <nav ref={mobileNavRef} aria-label={t("Section navigation", "Navegación por secciones")} className="fixed bottom-0 left-0 right-0 z-50 flex md:hidden justify-around border-t border-line bg-panel/85 p-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md">
-        {sections.map(({ id, label, Icon }) => (
-          <button
-            key={id}
-            type="button"
-            aria-controls={id}
-            aria-current={activeSection === id ? "location" : undefined}
-            onClick={() => scrollTo(id)}
-            className={cn(
-              "flex min-w-14 flex-col items-center gap-1 rounded-xl p-2 transition-colors duration-300",
-              activeSection === id
-                ? "text-brand"
-                : "text-muted hover:text-white"
-            )}
-          >
-            <Icon className="w-5 h-5" />
-            <span className="text-[10px]">{labelFor(id, label)}</span>
-          </button>
-        ))}
-      </nav>
-    </>
+    <nav
+      ref={mobileNavRef}
+      aria-label={t("Section navigation", "Navegación por secciones")}
+      className="fixed inset-x-0 bottom-0 z-50 flex h-11 items-stretch border-t border-line-strong bg-[#0b0d09]/95 pb-[env(safe-area-inset-bottom)] font-mono text-[12px] backdrop-blur-sm"
+    >
+      <button
+        type="button"
+        onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
+        className="flex shrink-0 items-center bg-brand px-3 font-bold text-brand-ink"
+        aria-label={t("Back to top", "Volver arriba")}
+      >
+        <span className="sm:hidden">~</span><span className="hidden sm:inline">[mario]</span>
+      </button>
+      <ol className="flex min-w-0 flex-1 items-stretch overflow-x-auto [scrollbar-width:none]">
+        {sections.map(({ id, label, es }, index) => {
+          const active = activeSection === id;
+          return (
+            <li key={id} className="flex">
+              <button
+                type="button"
+                aria-controls={id}
+                aria-current={active ? "location" : undefined}
+                onClick={() => scrollTo(id)}
+                className={cn(
+                  "flex items-center whitespace-nowrap px-3 transition-colors",
+                  active ? "bg-line-strong text-brand" : "text-muted hover:text-foreground",
+                )}
+              >
+                {index + 1}:{t(label, es)}
+                <span aria-hidden="true" className="w-2 text-left">{active ? "*" : ""}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+      <div className="flex shrink-0 items-center gap-3 pl-3 text-muted">
+        <button
+          type="button"
+          onClick={toggleLanguage}
+          aria-label={t("Cambiar idioma a español", "Switch language to English")}
+          title={t("Cambiar a español", "Switch to English")}
+          className="flex h-full items-center gap-1 px-1 hover:text-foreground"
+        >
+          <span lang="en" className={language === "en" ? "text-brand" : ""}>en</span>
+          <span aria-hidden="true">|</span>
+          <span lang="es" className={language === "es" ? "text-brand" : ""}>es</span>
+        </button>
+        <span className="hidden sm:inline">arch</span>
+        <span className="hidden bg-line-strong px-3 py-[13px] text-foreground sm:inline"><Clock /></span>
+      </div>
+    </nav>
   );
 }

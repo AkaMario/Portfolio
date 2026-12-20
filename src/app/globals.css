@@ -1,14 +1,21 @@
 @import "tailwindcss";
 
+/*
+ * Phosphor console palette. One accent (phosphor lime) for "live / selected",
+ * one warning colour (amber) for security notes. Square corners and hairlines
+ * everywhere: it should read like a terminal session, not a SaaS landing page.
+ */
 :root {
-  --background: #07080b;
-  --foreground: #e8ebf2;
-  --panel: #0f1218;
-  --line: #232835;
-  --muted: #9aa3b5;
-  --brand: #2f6bff;
-  --brand-soft: #10204d;
-  --signal: #3ddc97;
+  --background: #090a08;
+  --foreground: #e4e7dc;
+  --panel: #0e100c;
+  --line: #262a21;
+  --line-strong: #3a4030;
+  --muted: #8f9683;
+  --brand: #b6f23c;
+  --brand-ink: #0b0d06;
+  --signal: #ffb224;
+  --alert: #ff5c3a;
 }
 
 @theme inline {
@@ -16,11 +23,14 @@
   --color-foreground: var(--foreground);
   --color-panel: var(--panel);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-muted: var(--muted);
   --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
   --color-signal: var(--signal);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-alert: var(--alert);
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-jetbrains);
 }
 
 html {
@@ -30,27 +40,13 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-plex-sans), system-ui, sans-serif;
   overflow-x: clip;
-}
-
-/* A quiet blueprint grid behind the page: architecture paper, not noise. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 80% 50% at 70% -10%, rgb(47 107 255 / 0.18), transparent 70%),
-    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px) 0 0 / 48px 48px,
-    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px) 0 0 / 48px 48px;
-  mask-image: linear-gradient(to bottom, black 0%, black 60%, transparent 100%);
 }
 
 ::selection {
   background: var(--brand);
-  color: #fff;
+  color: var(--brand-ink);
 }
 
 :focus-visible {
@@ -58,8 +54,48 @@ body::before {
   outline-offset: 3px;
 }
 
+/* A panel that sits over the live terminal background: opaque enough to read. */
+.term-panel {
+  border: 1px solid var(--line);
+  background: rgb(12 14 10 / 0.86);
+  backdrop-filter: blur(3px);
+}
+
+.term-btn {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--line-strong);
+  background: rgb(12 14 10 / 0.8);
+  padding: 0 1rem;
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--foreground);
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.term-btn:hover { border-color: var(--brand); color: var(--brand); }
+.term-btn-primary { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+.term-btn-primary:hover { background: #cbff5c; color: var(--brand-ink); }
+
+@keyframes caret {
+  50% { opacity: 0; }
+}
+.caret::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 0.15em;
+  vertical-align: -0.15em;
+  background: var(--brand);
+  animation: caret 1s steps(1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  .caret::after { animation: none; }
 }

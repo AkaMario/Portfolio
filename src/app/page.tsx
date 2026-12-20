@@ -29,6 +29,9 @@ import {
   SiLinux,
 } from "react-icons/si";
 import ContactSection from "@/components/ContactSection";
+import SectionHeading from "@/components/SectionHeading";
+import StackSection from "@/components/StackSection";
+import DecryptedText from "@/components/reactbits/DecryptedText";
 import DesignCard from "@/components/DesingCard";
 
 export const AzureIcon = () => (
@@ -82,79 +85,132 @@ const techLogos = [
   { node: <AzureIcon />, title: "Azure", href: "https://azure.microsoft.com" },
 ];
 
-const sectionTitle = "text-3xl font-extrabold tracking-tight text-gray-100 md:text-5xl";
-const sectionLead = "mt-4 mb-10 max-w-2xl text-base leading-relaxed text-muted";
-const pillLink =
-  "inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-panel/80 px-4 text-sm font-semibold text-gray-100 transition-colors hover:border-brand hover:text-white";
-
 export default function Home() {
   const { language, t } = useLanguage();
+  const domains = [
+    { perm: "drwxr-x---", name: t("architecture/", "arquitectura/"), what: "envdb · MCP · offline-first", href: "#architecture" },
+    { perm: "drwx------", name: t("security/", "ciberseguridad/"), what: t("Doppel · homoglyphs · phishing", "Doppel · homógrafos · phishing"), href: "#stack" },
+    { perm: "drwxr-xr-x", name: "linux/", what: "usb-multiboot · bash · Ventoy", href: "#stack" },
+    { perm: "drwxr-xr-x", name: t("dev/", "desarrollo/"), what: "TypeScript · Python · Rust", href: "#projects" },
+  ];
   return (
     <div className="relative font-sans">
       <ScrollEffects />
-      <main className="mx-auto flex w-full max-w-6xl flex-col gap-28 px-5 pb-32 pt-20 sm:px-8 md:pl-28 md:pt-28 lg:pr-12">
+      <main className="mx-auto flex w-full max-w-6xl flex-col gap-32 px-5 pb-36 pt-16 sm:px-8 md:pt-24 lg:px-12">
         {/* Hero */}
-        <section data-hero className="grid min-h-[min(88svh,820px)] items-center gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-12">
-          <div data-hero-copy className="order-2 min-w-0 lg:order-1">
-            <p className="font-mono text-sm text-signal">
-              <span className="text-muted">$</span> whoami
+        <section data-hero className="grid min-h-[min(90svh,860px)] items-center gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-14">
+          <div data-hero-copy className="min-w-0">
+            <p className="font-mono text-sm text-muted">
+              <span className="text-brand">mario@arch</span>:<span className="text-signal">~</span>$ whoami
             </p>
-            <h1 className="mt-4 text-[clamp(2.4rem,6.5vw,4.6rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-white">
-              Mario Uparela
+            <h1 className="mt-5 font-mono text-[clamp(2.6rem,7.5vw,5.6rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.06em] text-foreground">
+              <DecryptedText
+                text="Mario"
+                animateOn="inViewHover"
+                sequential
+                speed={45}
+                characters="ABCDEF0123456789#$%&"
+                encryptedClassName="text-brand"
+              />
+              <br />
+              <DecryptedText
+                text="Uparela"
+                animateOn="inViewHover"
+                sequential
+                speed={45}
+                characters="ABCDEF0123456789#$%&"
+                encryptedClassName="text-brand"
+              />
             </h1>
-            <div className="mt-3 text-[clamp(1.6rem,4vw,2.6rem)] font-bold leading-tight tracking-tight text-brand">
+            <div className="mt-5 flex items-baseline gap-3 font-mono text-[clamp(1.1rem,2.4vw,1.6rem)] font-bold text-brand">
+              <span aria-hidden="true" className="text-muted">&gt;</span>
               <TextType
                 key={language}
                 text={[
-                  t("Software architect", "Arquitecto de software"),
-                  t("Full-stack engineer", "Ingeniero full-stack"),
-                  t("Web developer", "Desarrollador web"),
+                  t("software architect", "arquitecto de software"),
+                  t("security-minded engineer", "ingeniero con foco en seguridad"),
+                  t("linux user, by choice", "usuario de linux, por elección"),
+                  t("full-stack developer", "desarrollador full-stack"),
                 ]}
-                typingSpeed={75}
-                pauseDuration={2500}
+                typingSpeed={60}
+                pauseDuration={2200}
                 showCursor
-                cursorCharacter="_"
-                deletingSpeed={50}
+                cursorCharacter="█"
+                deletingSpeed={35}
                 cursorBlinkDuration={0.5}
-                className="min-h-[1.2em]"
+                className="min-h-[1.3em]"
               />
             </div>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-gray-300">
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#c3c8b8]">
               {t(
-                "I design software end to end: the architecture, the data and the interface people use. Lately: MCP servers for AI agents, offline-first apps and AI data pipelines.",
-                "Diseño software de principio a fin: la arquitectura, los datos y la interfaz que la gente usa. Últimamente: servidores MCP para agentes de IA, apps offline-first y pipelines de datos con IA.",
+                "I design software end to end: the architecture, the data and the interface people use. Secure by default, built to run anywhere, shipped from a Linux terminal.",
+                "Diseño software de principio a fin: la arquitectura, los datos y la interfaz que la gente usa. Seguro por defecto, hecho para correr en cualquier parte y publicado desde una terminal Linux.",
               )}
             </p>
+
+            {/* The four areas, as a directory listing. */}
+            <div className="term-panel mt-8 max-w-xl font-mono text-[13px]">
+              <p className="border-b border-line px-4 py-2 text-muted">
+                <span className="text-brand">$</span> ls -l ~/
+              </p>
+              <ul className="py-1">
+                {domains.map((d) => (
+                  <li key={d.perm + d.name}>
+                    <a href={d.href} className="group grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 px-4 py-1.5 transition-colors hover:bg-brand hover:text-brand-ink sm:grid-cols-[auto_9.5rem_minmax(0,1fr)]">
+                      <span className="text-[#5d6450] group-hover:text-brand-ink">{d.perm}</span>
+                      <span className="font-bold text-brand group-hover:text-brand-ink">{d.name}</span>
+                      <span className="col-span-2 truncate text-muted group-hover:text-brand-ink sm:col-span-1">{d.what}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href="#projects" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand px-5 text-sm font-semibold text-white transition-colors hover:bg-blue-500">
-                {t("See projects", "Ver proyectos")} <ArrowDown size={16} aria-hidden="true" />
+              <a href="#projects" className="term-btn term-btn-primary">
+                ./{t("projects", "proyectos")} <ArrowDown size={15} aria-hidden="true" />
               </a>
-              <a href="https://github.com/AkaMario" target="_blank" rel="noopener noreferrer" className={pillLink}>
-                <Github size={16} aria-hidden="true" /> GitHub
+              <a href="https://github.com/AkaMario" target="_blank" rel="noopener noreferrer" className="term-btn">
+                <Github size={15} aria-hidden="true" /> github
               </a>
-              <a href="https://www.linkedin.com/in/mario-uparela-posada-18661632b/" target="_blank" rel="noopener noreferrer" className={pillLink}>
-                <Linkedin size={16} aria-hidden="true" /> LinkedIn
+              <a href="https://www.linkedin.com/in/mario-uparela-posada-18661632b/" target="_blank" rel="noopener noreferrer" className="term-btn">
+                <Linkedin size={15} aria-hidden="true" /> linkedin
               </a>
             </div>
           </div>
-          <div data-hero-art className="order-1 min-w-0 lg:order-2">
-            <Tux3D />
+          <div data-hero-art className="min-w-0">
+            <div className="term-panel mx-auto max-w-[300px] sm:max-w-[420px]">
+              <p className="flex items-center justify-between border-b border-line px-3 py-2 font-mono text-[11px] text-muted">
+                <span>tux.glb</span>
+                <span className="text-brand">● {t("running", "en ejecución")}</span>
+              </p>
+              <div className="p-4">
+                <Tux3D />
+              </div>
+              <p className="border-t border-line px-3 py-2 font-mono text-[11px] text-muted">
+                {t("move the pointer over it", "pasa el cursor por encima")} · pid 1
+              </p>
+            </div>
           </div>
         </section>
 
         {/* Proyectos */}
         <section id="projects" className="w-full min-w-0 scroll-mt-24">
-          <div data-animate="fade-up">
-            <h2 className={sectionTitle}>{t("Projects", "Proyectos")}</h2>
-            <p className={sectionLead}>
-              {t(
-                "Built to be used. Explore the latest release or try something new.",
-                "Creados para usarse. Explora el último proyecto o prueba algo nuevo.",
-              )}
-            </p>
-          </div>
+          <SectionHeading
+            index="01"
+            path="~/projects"
+            command="ls --sort=time"
+            title={t("Projects", "Proyectos")}
+            lead={t(
+              "Built to be used. Open source, documented and running in production or on someone's phone.",
+              "Hechos para usarse. Código abierto, documentados y corriendo en producción o en el teléfono de alguien.",
+            )}
+          />
           <ProjectCard />
         </section>
+
+        {/* Stack */}
+        <StackSection />
 
         {/* Arquitectura */}
         <ArchitectureSection />
@@ -171,7 +227,7 @@ export default function Home() {
               hoverSpeed={0}
               scaleOnHover
               fadeOut
-              fadeOutColor="#07080b"
+              fadeOutColor="#090a08"
               ariaLabel={t("Technologies I use", "Tecnologías que utilizo")}
             />
           </div>
@@ -183,32 +239,35 @@ export default function Home() {
           className="w-full min-w-0 scroll-mt-24"
           aria-labelledby="experience-heading"
         >
-          <div data-animate="fade-up">
-            <h2 id="experience-heading" className={sectionTitle}>{t("Experience", "Experiencia")}</h2>
-            <p className={sectionLead}>
-              {t("Where I've worked and studied, most recent first.", "Dónde he trabajado y estudiado, de lo más reciente a lo más antiguo.")}
-            </p>
-          </div>
+          <SectionHeading
+            id="experience-heading"
+            index="04"
+            path="/var/log"
+            command="tail -n 6 career.log"
+            title={t("Experience", "Experiencia")}
+            lead={t("Where I've worked and studied, most recent first.", "Dónde he trabajado y estudiado, de lo más reciente a lo más antiguo.")}
+          />
           <TimeLine />
         </section>
 
         {/* Diseños */}
         <section id="designs" className="w-full min-w-0 scroll-mt-24">
-          <div data-animate="fade-up">
-            <h2 className={sectionTitle}>{t("Designs", "Diseños")}</h2>
-            <p className={sectionLead}>
-              {t(
-                "Swipe through the designs and open a prototype to explore it yourself.",
-                "Desliza para descubrir los diseños y abre un prototipo para explorarlo.",
-              )}
-            </p>
-          </div>
+          <SectionHeading
+            index="05"
+            path="~/designs"
+            command="open *.fig"
+            title={t("Designs", "Diseños")}
+            lead={t(
+              "Swipe through the designs and open a prototype to explore it yourself.",
+              "Desliza para descubrir los diseños y abre un prototipo para explorarlo.",
+            )}
+          />
           <DesignCard />
         </section>
 
         <ContactSection />
 
-        <footer className="border-t border-line pt-8 text-sm text-muted">
+        <footer className="border-t border-line pt-8 font-mono text-xs leading-relaxed text-muted">
           © {new Date().getFullYear()} Mario Uparela. {t("All rights reserved.", "Todos los derechos reservados.")}{" "}
           <span className="block sm:inline">
             {t("Tux by Larry Ewing and The GIMP. 3D model ", "Tux, de Larry Ewing y The GIMP. Modelo 3D ")}

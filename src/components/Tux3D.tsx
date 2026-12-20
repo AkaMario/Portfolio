@@ -14,8 +14,8 @@ function buildTux(THREE: typeof ThreeNS) {
   const geos: ThreeNS.BufferGeometry[] = [];
   const keep = <T extends ThreeNS.BufferGeometry>(g: T) => { geos.push(g); return g; };
 
-  const black = new THREE.MeshPhysicalMaterial({ color: 0x0d0f14, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.18, sheen: 0.4, sheenColor: new THREE.Color(0x3a4a7a) });
-  const bodyMat = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.34, clearcoat: 0.9, clearcoatRoughness: 0.22, sheen: 0.3, sheenColor: new THREE.Color(0x3a4a7a) });
+  const black = new THREE.MeshPhysicalMaterial({ color: 0x0d0f14, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.18, sheen: 0.4, sheenColor: new THREE.Color(0x4a5a2a) });
+  const bodyMat = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.34, clearcoat: 0.9, clearcoatRoughness: 0.22, sheen: 0.3, sheenColor: new THREE.Color(0x4a5a2a) });
   const yellow = new THREE.MeshPhysicalMaterial({ color: 0xffa800, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.3 });
   const yellowDark = new THREE.MeshPhysicalMaterial({ color: 0xd87400, roughness: 0.45, clearcoat: 0.3 });
   const eyeWhite = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.15, clearcoat: 1 });
@@ -115,7 +115,7 @@ async function loadTux(THREE: typeof ThreeNS) {
   const gltf = await loader.loadAsync(MODEL_URL);
 
   // Our own materials so the colours match Larry Ewing's Tux and the hero lighting.
-  const black = new THREE.MeshPhysicalMaterial({ color: 0x0d0f14, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.2, sheen: 0.4, sheenColor: new THREE.Color(0x3a4a7a) });
+  const black = new THREE.MeshPhysicalMaterial({ color: 0x0d0f14, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.2, sheen: 0.4, sheenColor: new THREE.Color(0x4a5a2a) });
   const white = new THREE.MeshPhysicalMaterial({ color: 0xeef0f4, roughness: 0.42, clearcoat: 0.4, clearcoatRoughness: 0.35, sheen: 0.3, sheenColor: new THREE.Color(0xffffff) });
   const yellow = new THREE.MeshPhysicalMaterial({ color: 0xffb300, roughness: 0.4, clearcoat: 0.6, clearcoatRoughness: 0.3 });
   const mats: ThreeNS.Material[] = [black, white, yellow];
@@ -197,7 +197,7 @@ export default function Tux3D() {
       const fill = new THREE.DirectionalLight(0xffe2b8, 0.6);
       fill.position.set(4, 1, 3);
       scene.add(fill);
-      const rim = new THREE.PointLight(0x2f6bff, 40, 12);
+      const rim = new THREE.PointLight(0xb6f23c, 40, 12);
       rim.position.set(2.5, 2.5, -2.5);
       scene.add(rim);
 
@@ -306,7 +306,7 @@ export default function Tux3D() {
       aria-label={t("Tux, the Linux penguin, in 3D", "Tux, el pingüino de Linux, en 3D")}
       className="relative aspect-square w-full max-w-[280px] justify-self-center sm:max-w-[360px] lg:max-w-none"
     >
-      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle,rgb(47_107_255/0.28)_0%,transparent_62%)]" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle,rgb(182_242_60/0.14)_0%,transparent_62%)]" />
     </div>
   );
 }
