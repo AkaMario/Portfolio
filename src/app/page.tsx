@@ -165,7 +165,7 @@ export default function Home() {
                 <Tux3D />
               </div>
               <p className="border-t border-line px-3 py-2 font-mono text-[11px] text-muted">
-                {t("move the pointer over it", "pasa el cursor por encima")} · pid 1
+                {t("he follows your pointer", "sigue tu cursor")} · pid 1
               </p>
             </div>
           </div>

@@ -156,9 +156,84 @@ async function loadTux(THREE: typeof ThreeNS) {
   return { tux, geos, mats };
 }
 
-export default function Tux3D() {
+export type TuxAccessory = "hardhat" | "shield" | "briefcase" | "envelope";
+
+// Props for the scroll guide: a hard hat, a shield, a briefcase and a letter,
+// built from primitives and parented to Tux so they turn with him.
+function buildAccessories(THREE: typeof ThreeNS) {
+  const geos: ThreeNS.BufferGeometry[] = [];
+  const keep = <T extends ThreeNS.BufferGeometry>(g: T) => { geos.push(g); return g; };
+  const amber = new THREE.MeshPhysicalMaterial({ color: 0xffb224, roughness: 0.35, clearcoat: 0.8 });
+  const blue = new THREE.MeshPhysicalMaterial({ color: 0x51a2da, roughness: 0.25, metalness: 0.4, clearcoat: 1 });
+  const slate = new THREE.MeshPhysicalMaterial({ color: 0x2a3342, roughness: 0.5, clearcoat: 0.4 });
+  const paper = new THREE.MeshPhysicalMaterial({ color: 0xeef0f4, roughness: 0.6 });
+  const fold = new THREE.MeshPhysicalMaterial({ color: 0xc3ccd8, roughness: 0.6 });
+  const mats = [amber, blue, slate, paper, fold];
+  const groups = {} as Record<TuxAccessory, ThreeNS.Group>;
+
+  const hat = new THREE.Group();
+  const dome = new THREE.Mesh(keep(new THREE.SphereGeometry(0.74, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2)), amber);
+  dome.scale.set(1, 0.78, 0.98);
+  const brim = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.9, 0.92, 0.06, 48)), amber);
+  brim.position.set(0, 0.01, 0.08);
+  hat.add(dome, brim);
+  hat.position.set(0, 1.78, -0.02);
+  hat.rotation.x = -0.12;
+  groups.hardhat = hat;
+
+  const shieldShape = new THREE.Shape();
+  shieldShape.moveTo(0, 0.42);
+  shieldShape.quadraticCurveTo(0.2, 0.36, 0.34, 0.38);
+  shieldShape.quadraticCurveTo(0.36, -0.1, 0, -0.46);
+  shieldShape.quadraticCurveTo(-0.36, -0.1, -0.34, 0.38);
+  shieldShape.quadraticCurveTo(-0.2, 0.36, 0, 0.42);
+  const shieldGeo = keep(new THREE.ExtrudeGeometry(shieldShape, { depth: 0.08, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 3, curveSegments: 24 }));
+  const shield = new THREE.Group();
+  shield.add(new THREE.Mesh(shieldGeo, blue));
+  const boss = new THREE.Mesh(keep(new THREE.SphereGeometry(0.09, 20, 12)), amber);
+  boss.position.set(0, 0.02, 0.12);
+  shield.add(boss);
+  shield.position.set(1.12, -0.35, 0.75);
+  shield.rotation.set(0, -0.35, -0.08);
+  groups.shield = shield;
+
+  const bag = new THREE.Group();
+  const box = new THREE.Mesh(keep(new THREE.BoxGeometry(0.86, 0.6, 0.26)), slate);
+  const handle = new THREE.Mesh(keep(new THREE.TorusGeometry(0.15, 0.035, 10, 24, Math.PI)), slate);
+  handle.position.y = 0.3;
+  const clasp = new THREE.Mesh(keep(new THREE.BoxGeometry(0.14, 0.08, 0.03)), amber);
+  clasp.position.set(0, 0.18, 0.14);
+  bag.add(box, handle, clasp);
+  bag.position.set(-1.2, -1.15, 1.0);
+  bag.rotation.y = 0.35;
+  groups.briefcase = bag;
+
+  const letter = new THREE.Group();
+  const sheet = new THREE.Mesh(keep(new THREE.BoxGeometry(0.8, 0.52, 0.03)), paper);
+  const flapShape = new THREE.Shape();
+  flapShape.moveTo(-0.4, 0.26);
+  flapShape.lineTo(0.4, 0.26);
+  flapShape.lineTo(0, -0.04);
+  flapShape.closePath();
+  const flap = new THREE.Mesh(keep(new THREE.ShapeGeometry(flapShape)), fold);
+  flap.position.z = 0.017;
+  const seal = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.06, 0.06, 0.02, 20)), blue);
+  seal.rotation.x = Math.PI / 2;
+  seal.position.set(0, -0.03, 0.03);
+  letter.add(sheet, flap, seal);
+  letter.position.set(0.95, -0.3, 0.95);
+  letter.rotation.set(-0.1, -0.3, -0.22);
+  groups.envelope = letter;
+
+  for (const g of Object.values(groups)) { g.scale.setScalar(0.001); g.visible = false; }
+  return { groups, geos, mats };
+}
+
+export default function Tux3D({ mini = false, accessory = null }: { mini?: boolean; accessory?: TuxAccessory | null }) {
   const { t } = useLanguage();
   const stageRef = useRef<HTMLDivElement>(null);
+  const accessoryRef = useRef<TuxAccessory | null>(accessory);
+  useEffect(() => { accessoryRef.current = accessory; }, [accessory]);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -205,6 +280,8 @@ export default function Tux3D() {
       if (disposed) { geos.forEach((g) => g.dispose()); mats.forEach((m) => m.dispose()); envTexture.dispose(); pmrem.dispose(); renderer.dispose(); renderer.domElement.remove(); return; }
       tux.position.y = 0.05;
       scene.add(tux);
+      const props = buildAccessories(THREE);
+      for (const g of Object.values(props.groups)) tux.add(g);
 
       // Soft contact shadow under the feet.
       const shadowCanvas = document.createElement("canvas");
@@ -223,7 +300,7 @@ export default function Tux3D() {
       shadow.position.set(0, -1.5, 0.3);
       scene.add(shadow);
 
-      let targetYaw = 0, targetPitch = 0, hovering = false, frame = 0, visible = true;
+      let targetYaw = 0, targetPitch = 0, lastMove = -10, frame = 0, visible = true;
       const resize = () => {
         const { width, height } = stage.getBoundingClientRect();
         if (!width || !height) return;
@@ -236,18 +313,28 @@ export default function Tux3D() {
       ro.observe(stage);
       resize();
 
-      const onMove = (e: PointerEvent) => {
-        const r = stage.getBoundingClientRect();
-        hovering = true;
-        targetYaw = ((e.clientX - r.left) / r.width - 0.5) * 1.2;
-        targetPitch = ((e.clientY - r.top) / r.height - 0.5) * 0.4;
-      };
-      const onLeave = () => { hovering = false; targetPitch = 0; };
-
+      // Tux watches the pointer anywhere on the page, not only over his window:
+      // he turns toward it, and goes back to idling a few seconds after it stops.
       const clock = new THREE.Clock();
+      const onMove = (e: PointerEvent) => {
+        if (e.pointerType === "touch") return;
+        const r = stage.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;
+        const dy = (e.clientY - (r.top + r.height / 2)) / window.innerHeight;
+        lastMove = clock.getElapsedTime();
+        targetYaw = Math.max(-0.9, Math.min(0.9, dx * 2.2));
+        targetPitch = Math.max(-0.3, Math.min(0.35, dy * 0.8));
+      };
+
       const loop = () => {
         const time = clock.getElapsedTime();
-        if (!hovering) targetYaw = Math.sin(time * 0.45) * 0.4;
+        if (time - lastMove > 3) { targetYaw = Math.sin(time * 0.45) * 0.4; targetPitch = 0; }
+        for (const [name, g] of Object.entries(props.groups)) {
+          const on = accessoryRef.current === name;
+          const s = g.scale.x + ((on ? 1 : 0) - g.scale.x) * 0.14;
+          g.scale.setScalar(Math.max(0.001, s));
+          g.visible = s > 0.01;
+        }
         tux.rotation.y += (targetYaw - tux.rotation.y) * 0.06;
         tux.rotation.x += (targetPitch - tux.rotation.x) * 0.06;
         // A gentle breathing motion: the body swells a little, the feet stay put.
@@ -265,8 +352,7 @@ export default function Tux3D() {
         tux.rotation.y = -0.25;
         renderer.render(scene, camera);
       } else {
-        stage.addEventListener("pointermove", onMove);
-        stage.addEventListener("pointerleave", onLeave);
+        window.addEventListener("pointermove", onMove, { passive: true });
         io = new IntersectionObserver(([entry]) => {
           visible = entry.isIntersecting;
           cancelAnimationFrame(frame);
@@ -279,10 +365,9 @@ export default function Tux3D() {
         cancelAnimationFrame(frame);
         io?.disconnect();
         ro.disconnect();
-        stage.removeEventListener("pointermove", onMove);
-        stage.removeEventListener("pointerleave", onLeave);
-        geos.forEach((g) => g.dispose());
-        mats.forEach((m) => m.dispose());
+        window.removeEventListener("pointermove", onMove);
+        [...geos, ...props.geos].forEach((g) => g.dispose());
+        [...mats, ...props.mats].forEach((m) => m.dispose());
         shadowGeo.dispose();
         shadowMat.dispose();
         shadowTex.dispose();
@@ -304,9 +389,9 @@ export default function Tux3D() {
       ref={stageRef}
       role="img"
       aria-label={t("Tux, the Linux penguin, in 3D", "Tux, el pingüino de Linux, en 3D")}
-      className="relative aspect-square w-full max-w-[280px] justify-self-center sm:max-w-[360px] lg:max-w-none"
+      className={mini ? "relative size-full" : "relative aspect-square w-full max-w-[280px] justify-self-center sm:max-w-[360px] lg:max-w-none"}
     >
-      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle,rgb(81_162_218/0.14)_0%,transparent_62%)]" />
+      {!mini && <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle,rgb(81_162_218/0.14)_0%,transparent_62%)]" />}
     </div>
   );
 }

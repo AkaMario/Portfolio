@@ -3,6 +3,7 @@ import { IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import LanguageProvider from "@/components/LanguageProvider";
 import AsideNav from "@/components/AsideNav";
+import TuxGuide from "@/components/TuxGuide";
 import TerminalBackground from "@/components/TerminalBackground";
 
 const plexSans = IBM_Plex_Sans({
@@ -50,6 +51,7 @@ export default function RootLayout({
         <LanguageProvider>
           <TerminalBackground />
           <AsideNav />
+          <TuxGuide />
           {children}
         </LanguageProvider>
       </body>
