@@ -141,7 +141,7 @@ export default function AsideNav() {
           <span aria-hidden="true">|</span>
           <span lang="es" className={language === "es" ? "text-brand" : ""}>es</span>
         </button>
-        <span className="hidden sm:inline">arch</span>
+        <span className="hidden sm:inline">fedora</span>
         <span className="hidden bg-line-strong px-3 py-[13px] text-foreground sm:inline"><Clock /></span>
       </div>
     </nav>

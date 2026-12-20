@@ -101,7 +101,7 @@ export default function Home() {
         <section data-hero className="grid min-h-[min(90svh,860px)] items-center gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-14">
           <div data-hero-copy className="min-w-0">
             <p className="font-mono text-sm text-muted">
-              mario@arch:~$ whoami
+              mario@fedora:~$ whoami
             </p>
             <h1 className="mt-5 font-mono text-[clamp(2.6rem,7.5vw,5.6rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.06em] text-foreground">
               <DecryptedText

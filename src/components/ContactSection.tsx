@@ -24,7 +24,7 @@ export default function ContactSection() {
     <section id="contact" aria-labelledby="contact-heading" className="w-full min-w-0 scroll-mt-24">
       <div data-animate="fade-up" className="term-panel relative overflow-hidden">
         <p className="flex items-center justify-between border-b border-line px-4 py-2 font-mono text-xs text-muted">
-          <span>mario@arch:~$ ssh mario</span>
+          <span>mario@fedora:~$ ssh mario</span>
           <span className="hidden sm:inline">● {t("accepting connections", "aceptando conexiones")}</span>
         </p>
         <div className="p-6 sm:p-10">
