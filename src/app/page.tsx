@@ -3,7 +3,7 @@
 import { useLanguage } from "@/components/LanguageProvider";
 import TextType from "@/components/TextType";
 import ProjectCard from "@/components/ProjectCard";
-import { ArrowDown, Code2, Github, Linkedin, Network, ShieldCheck, Terminal } from "lucide-react";
+import { ArrowDown, Github, Linkedin } from "lucide-react";
 import Tux3D from "@/components/Tux3D";
 import ArchitectureSection from "@/components/ArchitectureSection";
 import ScrollEffects from "@/components/ScrollEffects";
@@ -86,12 +86,6 @@ const techLogos = [
 
 export default function Home() {
   const { language, t } = useLanguage();
-  const domains = [
-    { Icon: Network, name: t("Software architecture", "Arquitectura de software"), what: "envdb · MCP", href: "#architecture" },
-    { Icon: ShieldCheck, name: t("Cybersecurity", "Ciberseguridad"), what: "Doppel · anti-phishing", href: "#projects" },
-    { Icon: Terminal, name: "Linux", what: "Fedora · bash", href: "https://github.com/AkaMario/usb-multiboot" },
-    { Icon: Code2, name: t("Development", "Desarrollo"), what: "TypeScript · Python", href: "#projects" },
-  ];
   return (
     <div className="relative font-sans">
       <ScrollEffects />
@@ -148,25 +142,6 @@ export default function Home() {
             </p>*/}
 
             {/* The four areas, as dock-style tiles: icon, area, and the work behind it. */}
-            <ul className="mt-8 grid max-w-xl grid-cols-1 gap-3 sm:grid-cols-2">
-              {domains.map(({ Icon, name, what, href }) => (
-                <li key={name}>
-                  <a
-                    href={href}
-                    {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="tile group flex items-center gap-3 p-3 pr-2 transition-[filter] hover:brightness-125"
-                  >
-                    <span className="tile grid size-10 shrink-0 place-items-center !rounded-[10px] text-brand">
-                      <Icon size={18} aria-hidden="true" />
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-sm font-semibold text-foreground">{name}</span>
-                      <span className="block truncate font-mono text-xs text-muted">{what}</span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a href="#projects" className="term-btn term-btn-primary">
