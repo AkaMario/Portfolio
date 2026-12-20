@@ -4,7 +4,6 @@ import { useLanguage } from "@/components/LanguageProvider";
 import TextType from "@/components/TextType";
 import ProjectCard from "@/components/ProjectCard";
 import { ArrowDown, Github, Linkedin } from "lucide-react";
-import Tux3D from "@/components/Tux3D";
 import ArchitectureSection from "@/components/ArchitectureSection";
 import ScrollEffects from "@/components/ScrollEffects";
 import TimeLine from "@/components/TimeLine";
@@ -162,7 +161,8 @@ export default function Home() {
                 <span>● {t("running", "en ejecución")}</span>
               </p>
               <div className="p-4">
-                <Tux3D />
+                {/* Tux lives in TuxGuide: he sits here, then walks down to the corner on scroll. */}
+                <div data-tux-slot className="relative mx-auto aspect-square w-full max-w-[280px] sm:max-w-[360px] lg:max-w-none" />
               </div>
               <p className="border-t border-line px-3 py-2 font-mono text-[11px] text-muted">
                 {t("he follows your pointer", "sigue tu cursor")} · pid 1

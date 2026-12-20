@@ -229,7 +229,7 @@ function buildAccessories(THREE: typeof ThreeNS) {
   return { groups, geos, mats };
 }
 
-export default function Tux3D({ mini = false, accessory = null }: { mini?: boolean; accessory?: TuxAccessory | null }) {
+export default function Tux3D({ accessory = null }: { accessory?: TuxAccessory | null }) {
   const { t } = useLanguage();
   const stageRef = useRef<HTMLDivElement>(null);
   const accessoryRef = useRef<TuxAccessory | null>(accessory);
@@ -389,9 +389,9 @@ export default function Tux3D({ mini = false, accessory = null }: { mini?: boole
       ref={stageRef}
       role="img"
       aria-label={t("Tux, the Linux penguin, in 3D", "Tux, el pingüino de Linux, en 3D")}
-      className={mini ? "relative size-full" : "relative aspect-square w-full max-w-[280px] justify-self-center sm:max-w-[360px] lg:max-w-none"}
+      className="relative size-full"
     >
-      {!mini && <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle,rgb(81_162_218/0.14)_0%,transparent_62%)]" />}
+      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle,rgb(81_162_218/0.14)_0%,transparent_62%)]" />
     </div>
   );
 }
