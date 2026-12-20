@@ -3,7 +3,7 @@
 import { useLanguage } from "@/components/LanguageProvider";
 import TextType from "@/components/TextType";
 import ProjectCard from "@/components/ProjectCard";
-import { ArrowDown, Github, Linkedin } from "lucide-react";
+import { ArrowDown, Code2, Github, Linkedin, Network, ShieldCheck, Terminal } from "lucide-react";
 import Tux3D from "@/components/Tux3D";
 import ArchitectureSection from "@/components/ArchitectureSection";
 import ScrollEffects from "@/components/ScrollEffects";
@@ -87,10 +87,10 @@ const techLogos = [
 export default function Home() {
   const { language, t } = useLanguage();
   const domains = [
-    { perm: "drwxr-x---", name: t("architecture/", "arquitectura/"), what: "envdb · MCP · offline-first", href: "#architecture" },
-    { perm: "drwx------", name: t("security/", "ciberseguridad/"), what: t("Doppel · homoglyphs · phishing", "Doppel · homógrafos · phishing"), href: "#projects" },
-    { perm: "drwxr-xr-x", name: "linux/", what: "usb-multiboot · bash · Ventoy", href: "https://github.com/AkaMario/usb-multiboot" },
-    { perm: "drwxr-xr-x", name: t("dev/", "desarrollo/"), what: "TypeScript · Python · Rust", href: "#projects" },
+    { Icon: Network, name: t("Software architecture", "Arquitectura de software"), what: "envdb · MCP · offline-first", href: "#architecture" },
+    { Icon: ShieldCheck, name: t("Cybersecurity", "Ciberseguridad"), what: t("Doppel · anti-phishing", "Doppel · anti-phishing"), href: "#projects" },
+    { Icon: Terminal, name: "Linux", what: "Fedora · bash · usb-multiboot", href: "https://github.com/AkaMario/usb-multiboot" },
+    { Icon: Code2, name: t("Development", "Desarrollo"), what: "TypeScript · Python · Rust", href: "#projects" },
   ];
   return (
     <div className="relative font-sans">
@@ -147,23 +147,26 @@ export default function Home() {
               )}
             </p>*/}
 
-            {/* The four areas, as a directory listing. */}
-            <div className="term-panel mt-8 max-w-xl font-mono text-[13px]">
-              <p className="border-b border-line px-4 py-2 text-muted">
-                $ ls -l ~/
-              </p>
-              <ul className="py-1">
-                {domains.map((d) => (
-                  <li key={d.perm + d.name}>
-                    <a href={d.href} {...(d.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="group grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 px-4 py-1.5 transition-colors hover:bg-white/[0.04] sm:grid-cols-[auto_9.5rem_minmax(0,1fr)]">
-                      <span className="text-[#556070]">{d.perm}</span>
-                      <span className="font-semibold text-foreground group-hover:text-brand">{d.name}</span>
-                      <span className="col-span-2 truncate text-muted sm:col-span-1">{d.what}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {/* The four areas, as dock-style tiles: icon, area, and the work behind it. */}
+            <ul className="mt-8 grid max-w-xl grid-cols-1 gap-3 sm:grid-cols-2">
+              {domains.map(({ Icon, name, what, href }) => (
+                <li key={name}>
+                  <a
+                    href={href}
+                    {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="tile group flex items-center gap-3 p-3 pr-2 transition-[filter] hover:brightness-125"
+                  >
+                    <span className="tile grid size-10 shrink-0 place-items-center !rounded-[10px] text-brand">
+                      <Icon size={18} aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-sm font-semibold text-foreground">{name}</span>
+                      <span className="block truncate font-mono text-[11.5px] text-muted">{what}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a href="#projects" className="term-btn term-btn-primary">
