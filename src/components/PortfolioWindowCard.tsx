@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useId, useRef, useState } from "react";
 import { useLanguage } from "./LanguageProvider";
 /* eslint-disable @next/next/no-img-element */
 import { ExternalLink, Github } from "lucide-react";
@@ -10,6 +11,7 @@ interface PortfolioWindowCardProps {
   description: string;
   image: string;
   technologies: string[];
+  details?: string[];
   demo: string;
   github?: string;
   actionLabel?: string;
@@ -18,9 +20,25 @@ interface PortfolioWindowCardProps {
 }
 
 export default function PortfolioWindowCard({
-  title, description, image, technologies, demo, github, kind, actionLabel, featured = false,
+  title, description, image, technologies, details, demo, github, kind, actionLabel, featured = false,
 }: PortfolioWindowCardProps) {
   const { t } = useLanguage();
+  const descriptionRef = useRef<HTMLDivElement>(null);
+  const descriptionId = useId();
+  const [expanded, setExpanded] = useState(false);
+  const [overflows, setOverflows] = useState(false);
+
+  // Show "See more" only when the clamped text is actually cut off.
+  useEffect(() => {
+    const el = descriptionRef.current;
+    if (!el || expanded) return;
+    const measure = () => setOverflows(el.scrollHeight > el.clientHeight + 1);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [expanded, description, details]);
+
   return (
     <article className={`${styles.window} ${featured ? styles.featured : ""}`}>
       {featured && <p className={styles.featuredLabel}><span aria-hidden="true">★</span> {t("Featured project", "Proyecto destacado")}</p>}
@@ -29,7 +47,31 @@ export default function PortfolioWindowCard({
       </div>
       <div className={styles.body}>
         <h3 className={styles.title}>{title}</h3>
-        <p className={styles.description}>{description}</p>
+        <div className={styles.descriptionBlock}>
+          <div
+            id={descriptionId}
+            ref={descriptionRef}
+            className={`${styles.clamp} ${expanded ? styles.expanded : ""} ${overflows && !expanded ? styles.cut : ""}`}
+          >
+            <p className={styles.description}>{description}</p>
+            {details && details.length > 0 && (
+              <ul className={styles.details}>
+                {details.map((detail) => <li key={detail}>{detail}</li>)}
+              </ul>
+            )}
+          </div>
+          {(overflows || expanded) && (
+            <button
+              type="button"
+              className={styles.more}
+              aria-expanded={expanded}
+              aria-controls={descriptionId}
+              onClick={() => setExpanded((value) => !value)}
+            >
+              {expanded ? t("See less", "Ver menos") : t("See more", "Ver más")}
+            </button>
+          )}
+        </div>
         <ul className={styles.tags} aria-label={t("Technologies", "Tecnologías")}>
           {technologies.map((tech) => <li key={tech}>{tech}</li>)}
         </ul>
