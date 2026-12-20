@@ -158,74 +158,117 @@ async function loadTux(THREE: typeof ThreeNS) {
 
 export type TuxAccessory = "hardhat" | "shield" | "briefcase" | "envelope";
 
-// Props for the scroll guide: a hard hat, a shield, a briefcase and a letter,
-// built from primitives and parented to Tux so they turn with him.
-function buildAccessories(THREE: typeof ThreeNS) {
+// Props for the scroll guide: a miner's hard hat with a lamp, a shield with a
+// padlock, a leather briefcase and a sealed letter. Built from primitives and
+// parented to Tux so they turn with him; each one has its own small idle motion.
+type RoundedBoxCtor = new (w: number, h: number, d: number, segments?: number, radius?: number) => ThreeNS.BufferGeometry;
+
+function buildAccessories(THREE: typeof ThreeNS, RoundedBox: RoundedBoxCtor) {
   const geos: ThreeNS.BufferGeometry[] = [];
   const keep = <T extends ThreeNS.BufferGeometry>(g: T) => { geos.push(g); return g; };
-  const amber = new THREE.MeshPhysicalMaterial({ color: 0xffb224, roughness: 0.35, clearcoat: 0.8 });
-  const blue = new THREE.MeshPhysicalMaterial({ color: 0x51a2da, roughness: 0.25, metalness: 0.4, clearcoat: 1 });
-  const slate = new THREE.MeshPhysicalMaterial({ color: 0x2a3342, roughness: 0.5, clearcoat: 0.4 });
-  const paper = new THREE.MeshPhysicalMaterial({ color: 0xeef0f4, roughness: 0.6 });
-  const fold = new THREE.MeshPhysicalMaterial({ color: 0xc3ccd8, roughness: 0.6 });
-  const mats = [amber, blue, slate, paper, fold];
+  const physical = (o: ThreeNS.MeshPhysicalMaterialParameters) => new THREE.MeshPhysicalMaterial(o);
+  const amber = physical({ color: 0xffb224, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.15 });
+  const brass = physical({ color: 0xe0a93a, roughness: 0.22, metalness: 0.9 });
+  const steel = physical({ color: 0x9aa6b8, roughness: 0.25, metalness: 0.85 });
+  const blue = physical({ color: 0x51a2da, roughness: 0.22, metalness: 0.55, clearcoat: 1, clearcoatRoughness: 0.1 });
+  const navy = physical({ color: 0x14263d, roughness: 0.35, metalness: 0.3, clearcoat: 0.8 });
+  const rubber = physical({ color: 0x1a1d24, roughness: 0.7 });
+  const leather = physical({ color: 0x6b4127, roughness: 0.55, clearcoat: 0.35, clearcoatRoughness: 0.4, sheen: 0.5, sheenColor: new THREE.Color(0xc08a5a) });
+  const leatherDark = physical({ color: 0x3e2414, roughness: 0.6, clearcoat: 0.2 });
+  const paper = physical({ color: 0xf3f1ea, roughness: 0.75, sheen: 0.4, sheenColor: new THREE.Color(0xffffff) });
+  const fold = physical({ color: 0xd9d4c6, roughness: 0.8 });
+  const wax = physical({ color: 0xc8473d, roughness: 0.35, clearcoat: 0.9 });
+  const lens = new THREE.MeshStandardMaterial({ color: 0xfff6d8, emissive: 0xfff0c0, emissiveIntensity: 2.2 });
+  const mats = [amber, brass, steel, blue, navy, rubber, leather, leatherDark, paper, fold, wax, lens];
+  const mesh = (geo: ThreeNS.BufferGeometry, mat: ThreeNS.Material, p: [number, number, number] = [0, 0, 0], r: [number, number, number] = [0, 0, 0], s: [number, number, number] = [1, 1, 1]) => {
+    const m = new THREE.Mesh(keep(geo), mat);
+    m.position.set(...p); m.rotation.set(...r); m.scale.set(...s);
+    return m;
+  };
   const groups = {} as Record<TuxAccessory, ThreeNS.Group>;
 
+  // Hard hat: ribbed dome, rolled brim with a front peak, inner band and a lamp.
   const hat = new THREE.Group();
-  const dome = new THREE.Mesh(keep(new THREE.SphereGeometry(0.74, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2)), amber);
-  dome.scale.set(1, 0.78, 0.98);
-  const brim = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.9, 0.92, 0.06, 48)), amber);
-  brim.position.set(0, 0.01, 0.08);
-  hat.add(dome, brim);
-  hat.position.set(0, 1.78, -0.02);
-  hat.rotation.x = -0.12;
+  hat.add(mesh(new THREE.SphereGeometry(0.74, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), amber, [0, 0, 0], [0, 0, 0], [1, 0.82, 1.02]));
+  for (const x of [-0.17, 0.17]) hat.add(mesh(new THREE.TorusGeometry(0.73, 0.045, 10, 48, Math.PI), amber, [x, 0, 0], [0, Math.PI / 2, 0], [1, 0.84, 1.03]));
+  hat.add(mesh(new THREE.TorusGeometry(0.86, 0.045, 10, 64), amber, [0, 0.02, 0.05], [Math.PI / 2, 0, 0], [1, 1.04, 1]));
+  hat.add(mesh(new THREE.CylinderGeometry(0.86, 0.88, 0.04, 64), amber, [0, 0.01, 0.05]));
+  hat.add(mesh(new THREE.SphereGeometry(1, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), amber, [0, 0.02, 0.62], [0, 0, 0], [0.5, 0.06, 0.34]));
+  hat.add(mesh(new THREE.CylinderGeometry(0.745, 0.745, 0.1, 48, 1, true), rubber, [0, 0.03, 0]));
+  const lamp = new THREE.Group();
+  lamp.add(mesh(new THREE.CylinderGeometry(0.13, 0.15, 0.12, 28), rubber, [0, 0, 0], [Math.PI / 2, 0, 0]));
+  lamp.add(mesh(new THREE.TorusGeometry(0.12, 0.02, 8, 28), steel, [0, 0, 0.065]));
+  lamp.add(mesh(new THREE.CircleGeometry(0.105, 28), lens, [0, 0, 0.062]));
+  lamp.position.set(0, 0.36, 0.66);
+  lamp.rotation.x = -0.35;
+  hat.add(lamp);
+  hat.position.set(0, 1.62, -0.04);
+  hat.rotation.x = -0.1;
+  hat.scale.setScalar(0.9);
+  hat.userData.size = 0.9;
+  hat.userData.tick = (t: number) => { lens.emissiveIntensity = 2 + Math.sin(t * 3) * 0.6; };
   groups.hardhat = hat;
 
-  const shieldShape = new THREE.Shape();
-  shieldShape.moveTo(0, 0.42);
-  shieldShape.quadraticCurveTo(0.2, 0.36, 0.34, 0.38);
-  shieldShape.quadraticCurveTo(0.36, -0.1, 0, -0.46);
-  shieldShape.quadraticCurveTo(-0.36, -0.1, -0.34, 0.38);
-  shieldShape.quadraticCurveTo(-0.2, 0.36, 0, 0.42);
-  const shieldGeo = keep(new THREE.ExtrudeGeometry(shieldShape, { depth: 0.08, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 3, curveSegments: 24 }));
+  // Shield: metal body with a bevelled rim, a dark inset and a brass padlock.
+  const shieldPath = (k: number) => {
+    const s = new THREE.Shape();
+    s.moveTo(0, 0.46 * k);
+    s.quadraticCurveTo(0.22 * k, 0.38 * k, 0.38 * k, 0.42 * k);
+    s.quadraticCurveTo(0.42 * k, -0.08 * k, 0, -0.5 * k);
+    s.quadraticCurveTo(-0.42 * k, -0.08 * k, -0.38 * k, 0.42 * k);
+    s.quadraticCurveTo(-0.22 * k, 0.38 * k, 0, 0.46 * k);
+    return s;
+  };
   const shield = new THREE.Group();
-  shield.add(new THREE.Mesh(shieldGeo, blue));
-  const boss = new THREE.Mesh(keep(new THREE.SphereGeometry(0.09, 20, 12)), amber);
-  boss.position.set(0, 0.02, 0.12);
-  shield.add(boss);
-  shield.position.set(1.12, -0.35, 0.75);
+  shield.add(mesh(new THREE.ExtrudeGeometry(shieldPath(1), { depth: 0.08, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.035, bevelSegments: 4, curveSegments: 32 }), blue));
+  shield.add(mesh(new THREE.ExtrudeGeometry(shieldPath(0.8), { depth: 0.02, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.012, bevelSegments: 2, curveSegments: 32 }), navy, [0, -0.01, 0.11]));
+  const lock = new THREE.Group();
+  lock.add(mesh(new RoundedBox(0.24, 0.19, 0.06, 3, 0.03), brass, [0, -0.06, 0]));
+  lock.add(mesh(new THREE.TorusGeometry(0.075, 0.022, 10, 24, Math.PI), steel, [0, 0.035, 0]));
+  lock.add(mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.02, 16), navy, [0, -0.04, 0.032], [Math.PI / 2, 0, 0]));
+  lock.add(mesh(new THREE.BoxGeometry(0.016, 0.05, 0.02), navy, [0, -0.075, 0.032]));
+  lock.position.set(0, 0.02, 0.17);
+  shield.add(lock);
+  shield.position.set(1.1, -0.3, 0.78);
   shield.rotation.set(0, -0.35, -0.08);
+  shield.scale.setScalar(1.15);
+  shield.userData.size = 1.15;
+  shield.userData.tick = (t: number) => { shield.rotation.z = -0.08 + Math.sin(t * 1.6) * 0.04; };
   groups.shield = shield;
 
+  // Briefcase: rounded leather body, lid seam, straps, brass latches, a handle and two stickers.
   const bag = new THREE.Group();
-  const box = new THREE.Mesh(keep(new THREE.BoxGeometry(0.86, 0.6, 0.26)), slate);
-  const handle = new THREE.Mesh(keep(new THREE.TorusGeometry(0.15, 0.035, 10, 24, Math.PI)), slate);
-  handle.position.y = 0.3;
-  const clasp = new THREE.Mesh(keep(new THREE.BoxGeometry(0.14, 0.08, 0.03)), amber);
-  clasp.position.set(0, 0.18, 0.14);
-  bag.add(box, handle, clasp);
-  bag.position.set(-1.2, -1.15, 1.0);
+  bag.add(mesh(new RoundedBox(0.92, 0.64, 0.3, 4, 0.06), leather));
+  bag.add(mesh(new RoundedBox(0.93, 0.025, 0.31, 2, 0.01), leatherDark, [0, 0.13, 0]));
+  for (const x of [-0.26, 0.26]) {
+    bag.add(mesh(new THREE.BoxGeometry(0.07, 0.5, 0.012), leatherDark, [x, -0.06, 0.155]));
+    bag.add(mesh(new RoundedBox(0.1, 0.07, 0.03, 2, 0.012), brass, [x, 0.13, 0.165]));
+    bag.add(mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.06, 12), brass, [x * 0.45, 0.335, 0]));
+  }
+  bag.add(mesh(new THREE.TorusGeometry(0.13, 0.035, 12, 28, Math.PI), leatherDark, [0, 0.35, 0]));
+  bag.add(mesh(new THREE.CircleGeometry(0.07, 24), blue, [0.02, -0.14, 0.152]));
+  bag.add(mesh(new THREE.CircleGeometry(0.045, 24), amber, [-0.1, -0.2, 0.152]));
+  bag.position.set(-1.2, -1.12, 1.0);
   bag.rotation.y = 0.35;
   groups.briefcase = bag;
 
+  // Letter: paper envelope with folds, a stamp and a wax seal, held up in front.
   const letter = new THREE.Group();
-  const sheet = new THREE.Mesh(keep(new THREE.BoxGeometry(0.8, 0.52, 0.03)), paper);
-  const flapShape = new THREE.Shape();
-  flapShape.moveTo(-0.4, 0.26);
-  flapShape.lineTo(0.4, 0.26);
-  flapShape.lineTo(0, -0.04);
-  flapShape.closePath();
-  const flap = new THREE.Mesh(keep(new THREE.ShapeGeometry(flapShape)), fold);
-  flap.position.z = 0.017;
-  const seal = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.06, 0.06, 0.02, 20)), blue);
-  seal.rotation.x = Math.PI / 2;
-  seal.position.set(0, -0.03, 0.03);
-  letter.add(sheet, flap, seal);
-  letter.position.set(0.95, -0.3, 0.95);
+  letter.add(mesh(new RoundedBox(0.86, 0.56, 0.035, 2, 0.014), paper));
+  const flap = new THREE.Shape();
+  flap.moveTo(-0.42, 0.27); flap.lineTo(0.42, 0.27); flap.lineTo(0, -0.03); flap.closePath();
+  letter.add(mesh(new THREE.ShapeGeometry(flap), fold, [0, 0, 0.019]));
+  for (const side of [-1, 1]) letter.add(mesh(new THREE.BoxGeometry(0.5, 0.008, 0.004), fold, [side * 0.21, -0.12, 0.02], [0, 0, side * 0.56]));
+  letter.add(mesh(new THREE.BoxGeometry(0.15, 0.18, 0.006), blue, [0.32, 0.17, -0.02]));
+  letter.add(mesh(new THREE.BoxGeometry(0.11, 0.14, 0.004), paper, [0.32, 0.17, -0.025]));
+  letter.add(mesh(new THREE.CylinderGeometry(0.075, 0.08, 0.025, 28), wax, [0, -0.03, 0.03], [Math.PI / 2, 0, 0]));
+  letter.add(mesh(new THREE.TorusGeometry(0.075, 0.012, 8, 28), wax, [0, -0.03, 0.035]));
+  letter.position.set(0.95, -0.28, 0.98);
   letter.rotation.set(-0.1, -0.3, -0.22);
+  letter.userData.tick = (t: number) => { letter.rotation.z = -0.22 + Math.sin(t * 2.2) * 0.06; letter.position.y = -0.28 + Math.sin(t * 2.2 + 1) * 0.025; };
   groups.envelope = letter;
 
-  for (const g of Object.values(groups)) { g.scale.setScalar(0.001); g.visible = false; }
+  for (const g of Object.values(groups)) { g.userData.size ??= 1; g.userData.v = 0; g.userData.s = 0; g.scale.setScalar(0.001); g.visible = false; }
   return { groups, geos, mats };
 }
 
@@ -243,7 +286,10 @@ export default function Tux3D({ accessory = null }: { accessory?: TuxAccessory |
 
     (async () => {
       const THREE: typeof ThreeNS = await import("three");
-      const { RoomEnvironment } = await import("three/examples/jsm/environments/RoomEnvironment.js");
+      const [{ RoomEnvironment }, { RoundedBoxGeometry }] = await Promise.all([
+        import("three/examples/jsm/environments/RoomEnvironment.js"),
+        import("three/examples/jsm/geometries/RoundedBoxGeometry.js"),
+      ]);
       if (disposed) return;
 
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -280,7 +326,7 @@ export default function Tux3D({ accessory = null }: { accessory?: TuxAccessory |
       if (disposed) { geos.forEach((g) => g.dispose()); mats.forEach((m) => m.dispose()); envTexture.dispose(); pmrem.dispose(); renderer.dispose(); renderer.domElement.remove(); return; }
       tux.position.y = 0.05;
       scene.add(tux);
-      const props = buildAccessories(THREE);
+      const props = buildAccessories(THREE, RoundedBoxGeometry);
       for (const g of Object.values(props.groups)) tux.add(g);
 
       // Soft contact shadow under the feet.
@@ -330,10 +376,14 @@ export default function Tux3D({ accessory = null }: { accessory?: TuxAccessory |
         const time = clock.getElapsedTime();
         if (time - lastMove > 3) { targetYaw = Math.sin(time * 0.45) * 0.4; targetPitch = 0; }
         for (const [name, g] of Object.entries(props.groups)) {
+          // Springy pop: a little overshoot when a prop appears.
           const on = accessoryRef.current === name;
-          const s = g.scale.x + ((on ? 1 : 0) - g.scale.x) * 0.14;
-          g.scale.setScalar(Math.max(0.001, s));
-          g.visible = s > 0.01;
+          const u = g.userData;
+          u.v = (u.v + ((on ? 1 : 0) - u.s) * 0.12) * 0.78;
+          u.s = Math.max(0, u.s + u.v);
+          g.scale.setScalar(Math.max(0.001, u.s * u.size));
+          g.visible = u.s > 0.01;
+          if (g.visible) u.tick?.(time);
         }
         tux.rotation.y += (targetYaw - tux.rotation.y) * 0.06;
         tux.rotation.x += (targetPitch - tux.rotation.x) * 0.06;

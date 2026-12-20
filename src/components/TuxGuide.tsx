@@ -11,7 +11,7 @@ const SECTIONS: { id: string; accessory: TuxAccessory; path: string; en: string;
   { id: "contact", accessory: "envelope", path: "~/contact", en: "got mail? write me", es: "¿un correo? escríbeme" },
 ];
 
-const DOCK = 144; // size of Tux once he reaches the corner
+const DOCK = 168; // size of Tux once he reaches the corner
 const GAP = 20;
 
 // One Tux for the whole page. He sits in the hero window ([data-tux-slot]) and,
