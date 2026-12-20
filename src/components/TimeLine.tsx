@@ -26,7 +26,7 @@ export default function TimeLine() {
     title: t("Web Developer and Designer", "Desarrollador web y diseñador"),
     subtitle: 'DNAMYK',
     description: t("web development and design projects", "Proyectos de desarrollo web y diseño"),
-    date: '2025 - Present',
+    date: '2025 - 2026',
     type: 'work',
   },
   {
