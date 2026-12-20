@@ -45,7 +45,7 @@ export default function PortfolioWindowCard({
     <SpotlightCard
       // React Bits SpotlightCard: a soft Fedora-blue light follows the pointer.
       className={`${styles.window} ${featured ? styles.featured : ""} !p-0`}
-      style={{ borderRadius: 0, ["--spotlight-card-surface" as string]: "rgb(12 14 19 / 0.92)", ["--spotlight-card-border" as string]: "var(--line)" }}
+      style={{ borderRadius: "var(--radius-panel)", ["--spotlight-card-surface" as string]: "rgba(10, 12, 16, 0.86)", ["--spotlight-card-border" as string]: "rgba(255, 255, 255, 0.08)", ["--spotlight-card-shadow" as string]: "inset 0 1px 0 rgba(255,255,255,0.07), 0 22px 44px -20px rgba(0,0,0,0.8)", backdropFilter: "blur(20px) saturate(1.6)" }}
       spotlightColor="rgba(81, 162, 218, 0.45)"
       intensity={0.16}
       spotlightSize={380}

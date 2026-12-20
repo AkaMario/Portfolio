@@ -95,7 +95,7 @@ function DesignShowcase() {
           skewAmount={4}
           visibleCards={4}
           delay={5000}
-          cardRadius={6}
+          cardRadius={16}
           dim={0.55}
           onChange={setActive}
           onCardClick={(index) => { if (index === active) window.open(current.demo, "_blank", "noopener,noreferrer"); }}

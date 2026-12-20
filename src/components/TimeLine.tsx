@@ -1,7 +1,7 @@
 "use client";
 
 import { useLanguage } from "./LanguageProvider";
-import styles from "./TimeLine.module.css";
+import ScrollStack, { ScrollStackItem } from "./reactbits/ScrollStack";
 
 interface TimelineItem {
   title: string;
@@ -59,27 +59,42 @@ export default function TimeLine() {
   },
 ];
 
+  // React Bits ScrollStack: each role is a card that pins and stacks on the
+  // previous one as you scroll, like entries piling up in a log.
   return (
-    <ol data-animate="stagger" className={styles.list}>
-      {timelineData.map((item, index) => {
-        const current = item.date.includes("Present");
-        return (
-          <li key={index} className={`${styles.row} ${item.type === "education" ? styles.education : ""}`}>
-            <p className={styles.date}>
-              {item.date.replace("Present", t("Present", "Actualidad"))}
-            </p>
-            <div className={styles.main}>
-              <h3 className={styles.title}>{item.title}</h3>
-              <p className={styles.subtitle}>{item.subtitle}</p>
-              <p className={styles.description}>{item.description}</p>
-            </div>
-            <p className={styles.tags}>
-              <span className={styles.kind}>{item.type === "work" ? t("Work", "Trabajo") : t("Education", "Formación")}</span>
-              {current && <span className={styles.current}>{t("Current", "Actual")}</span>}
-            </p>
-          </li>
-        );
-      })}
-    </ol>
+    <ScrollStack
+      useWindowScroll
+      smoothScroll={false}
+      itemDistance={70}
+      itemStackDistance={16}
+      stackPosition="16%"
+      baseScale={0.9}
+      itemScale={0.02}
+      dimAmount={0.5}
+      className="[&>div]:!px-0"
+    >
+      {timelineData.map((item, index) => (
+        <ScrollStackItem
+          key={index}
+          itemClassName="!h-[420px] sm:!h-[270px] !rounded-[20px] !p-6 sm:!p-8"
+          style={{
+            background: "linear-gradient(180deg, #161b24 0%, #0e1218 100%)",
+            boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.08), inset 0 1px 0 rgba(255,255,255,0.09), 0 -12px 40px -16px rgba(0,0,0,0.5), 0 24px 48px -24px rgba(0,0,0,0.6)",
+            color: "var(--foreground)",
+          }}
+        >
+          <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
+            <span className="text-brand">{item.date.replace("Present", t("Present", "Actualidad"))}</span>
+            <span className="tile px-2.5 py-1 text-[11px] uppercase tracking-wide text-muted">
+              {item.type === "work" ? t("Work", "Trabajo") : t("Education", "Formación")}
+            </span>
+            <span className="ml-auto text-muted/70">{String(index + 1).padStart(2, "0")} / {String(timelineData.length).padStart(2, "0")}</span>
+          </div>
+          <h3 className="mt-4 font-mono text-xl font-bold tracking-tight text-foreground sm:text-2xl">{item.title}</h3>
+          <p className="mt-1 text-[15px] text-[#c2c8d3]">{item.subtitle}</p>
+          <p className="mt-3 max-w-3xl leading-relaxed text-muted">{item.description}</p>
+        </ScrollStackItem>
+      ))}
+    </ScrollStack>
   );
 }

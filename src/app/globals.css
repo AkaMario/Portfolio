@@ -54,11 +54,36 @@ body {
   outline-offset: 3px;
 }
 
-/* A panel that sits over the live terminal background: opaque enough to read. */
+/*
+ * One material for the whole page, taken from the React Bits Dock:
+ * - "glass" panels: dark translucent surface, strong blur, a 1px inner rim and a top highlight;
+ * - "tiles": small raised gradient blocks (buttons, tags, chips) with the same rim and a soft drop.
+ */
+:root {
+  --glass: rgba(10, 12, 16, 0.82);
+  --glass-rim: inset 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --glass-shadow: 0 22px 44px -20px rgba(0, 0, 0, 0.8), 0 6px 16px -8px rgba(0, 0, 0, 0.5);
+  --tile: linear-gradient(180deg, #1a202a 0%, #11151c 100%);
+  --tile-rim: inset 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --tile-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.7);
+  --radius-panel: 20px;
+  --radius-tile: 12px;
+}
+
 .term-panel {
-  border: 1px solid var(--line);
-  background: rgb(12 14 19 / 0.86);
-  backdrop-filter: blur(3px);
+  border-radius: var(--radius-panel);
+  background: var(--glass);
+  box-shadow: var(--glass-rim), var(--glass-shadow);
+  backdrop-filter: blur(20px) saturate(1.6);
+  overflow: hidden;
+}
+/* Header strips inside panels keep a hairline, softened to match the rim. */
+.term-panel > .border-b, .term-panel > .border-t { border-color: rgba(255, 255, 255, 0.06); }
+
+.tile {
+  border-radius: var(--radius-tile);
+  background: var(--tile);
+  box-shadow: var(--tile-rim), var(--tile-shadow);
 }
 
 .term-btn {
@@ -66,18 +91,25 @@ body {
   min-height: 44px;
   align-items: center;
   gap: 0.5rem;
-  border: 1px solid var(--line-strong);
-  background: rgb(12 14 19 / 0.8);
+  border: 0;
+  border-radius: var(--radius-tile);
+  background: var(--tile);
+  box-shadow: var(--tile-rim), var(--tile-shadow);
   padding: 0 1rem;
   font-family: var(--font-jetbrains), monospace;
   font-size: 0.8125rem;
   font-weight: 600;
   color: var(--foreground);
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  transition: filter 150ms ease, color 150ms ease, transform 150ms ease;
 }
-.term-btn:hover { border-color: var(--brand); color: var(--brand); }
-.term-btn-primary { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
-.term-btn-primary:hover { background: #6fb4e4; color: var(--brand-ink); }
+.term-btn:hover { color: var(--brand); filter: brightness(1.15); }
+.term-btn:active { filter: brightness(0.75); }
+.term-btn-primary {
+  background: linear-gradient(180deg, #62b0e4 0%, #3f8fc8 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.3), var(--tile-shadow);
+  color: var(--brand-ink);
+}
+.term-btn-primary:hover { color: var(--brand-ink); filter: brightness(1.08); }
 
 @keyframes caret {
   50% { opacity: 0; }

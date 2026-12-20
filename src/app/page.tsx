@@ -140,12 +140,12 @@ export default function Home() {
                 className="min-h-[1.3em]"
               />
             </div>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#c2c8d3]">
+            {/*<p className="mt-6 max-w-xl text-lg leading-relaxed text-[#c2c8d3]">
               {t(
                 "I design software end to end: the architecture, the data and the interface people use. Secure by default, built to run anywhere, shipped from a Linux terminal.",
                 "Diseño software de principio a fin: la arquitectura, los datos y la interfaz que la gente usa. Seguro por defecto, hecho para correr en cualquier parte y publicado desde una terminal Linux.",
               )}
-            </p>
+            </p>*/}
 
             {/* The four areas, as a directory listing. */}
             <div className="term-panel mt-8 max-w-xl font-mono text-[13px]">
