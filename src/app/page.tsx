@@ -30,7 +30,6 @@ import {
 } from "react-icons/si";
 import ContactSection from "@/components/ContactSection";
 import SectionHeading from "@/components/SectionHeading";
-import StackSection from "@/components/StackSection";
 import DecryptedText from "@/components/reactbits/DecryptedText";
 import DesignCard from "@/components/DesingCard";
 
@@ -89,8 +88,8 @@ export default function Home() {
   const { language, t } = useLanguage();
   const domains = [
     { perm: "drwxr-x---", name: t("architecture/", "arquitectura/"), what: "envdb · MCP · offline-first", href: "#architecture" },
-    { perm: "drwx------", name: t("security/", "ciberseguridad/"), what: t("Doppel · homoglyphs · phishing", "Doppel · homógrafos · phishing"), href: "#stack" },
-    { perm: "drwxr-xr-x", name: "linux/", what: "usb-multiboot · bash · Ventoy", href: "#stack" },
+    { perm: "drwx------", name: t("security/", "ciberseguridad/"), what: t("Doppel · homoglyphs · phishing", "Doppel · homógrafos · phishing"), href: "#projects" },
+    { perm: "drwxr-xr-x", name: "linux/", what: "usb-multiboot · bash · Ventoy", href: "https://github.com/AkaMario/usb-multiboot" },
     { perm: "drwxr-xr-x", name: t("dev/", "desarrollo/"), what: "TypeScript · Python · Rust", href: "#projects" },
   ];
   return (
@@ -156,7 +155,7 @@ export default function Home() {
               <ul className="py-1">
                 {domains.map((d) => (
                   <li key={d.perm + d.name}>
-                    <a href={d.href} className="group grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 px-4 py-1.5 transition-colors hover:bg-white/[0.04] sm:grid-cols-[auto_9.5rem_minmax(0,1fr)]">
+                    <a href={d.href} {...(d.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="group grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 px-4 py-1.5 transition-colors hover:bg-white/[0.04] sm:grid-cols-[auto_9.5rem_minmax(0,1fr)]">
                       <span className="text-[#556070]">{d.perm}</span>
                       <span className="font-semibold text-foreground group-hover:text-brand">{d.name}</span>
                       <span className="col-span-2 truncate text-muted sm:col-span-1">{d.what}</span>
@@ -209,9 +208,6 @@ export default function Home() {
           <ProjectCard />
         </section>
 
-        {/* Stack */}
-        <StackSection />
-
         {/* Arquitectura */}
         <ArchitectureSection />
 
@@ -241,7 +237,7 @@ export default function Home() {
         >
           <SectionHeading
             id="experience-heading"
-            index="04"
+            index="03"
             path="/var/log"
             command="tail -n 6 career.log"
             title={t("Experience", "Experiencia")}
@@ -253,7 +249,7 @@ export default function Home() {
         {/* Diseños */}
         <section id="designs" className="w-full min-w-0 scroll-mt-24">
           <SectionHeading
-            index="05"
+            index="04"
             path="~/designs"
             command="open *.fig"
             title={t("Designs", "Diseños")}

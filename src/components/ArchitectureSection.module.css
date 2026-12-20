@@ -1,7 +1,7 @@
 .track { position: relative; height: 520svh; margin-top: 24px; }
 .trackStill { position: relative; height: min(80svh, 720px); margin-top: 24px; }
 
-.sticky { position: sticky; top: 0; height: calc(100svh - 44px); display: flex; align-items: center; }
+.sticky { position: sticky; top: 0; height: calc(100svh - 84px); display: flex; align-items: center; }
 .trackStill .sticky { position: relative; height: 100%; }
 
 .stage {

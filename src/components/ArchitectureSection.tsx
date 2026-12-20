@@ -154,7 +154,7 @@ export default function ArchitectureSection() {
     <section id="architecture" aria-labelledby="architecture-heading" className="w-full min-w-0 scroll-mt-24">
       <SectionHeading
         id="architecture-heading"
-        index="03"
+        index="02"
         path="~/envdb"
         command="make build"
         title={t("Architecture first", "La arquitectura primero")}

@@ -1,34 +1,25 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ArrowUp, Briefcase, FolderGit2, Github, Mail, Network, PenTool } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
-import { cn } from "@/lib/utils";
+import Dock, { type DockItemData } from "./reactbits/Dock";
 
-// Rendered as a tmux status line: numbered windows, the current one marked "*".
+// Navigation is React Bits' Dock: one compact bar at the bottom centre, icons
+// that grow under the pointer, a label on hover and a dot under the current section.
 const sections = [
-  { id: "projects", label: "projects", es: "proyectos" },
-  { id: "stack", label: "stack", es: "stack" },
-  { id: "architecture", label: "architecture", es: "arquitectura" },
-  { id: "experience", label: "experience", es: "experiencia" },
-  { id: "designs", label: "designs", es: "diseños" },
-  { id: "contact", label: "contact", es: "contacto" },
+  { id: "projects", label: "Projects", es: "Proyectos", Icon: FolderGit2 },
+  { id: "architecture", label: "Architecture", es: "Arquitectura", Icon: Network },
+  { id: "experience", label: "Experience", es: "Experiencia", Icon: Briefcase },
+  { id: "designs", label: "Designs", es: "Diseños", Icon: PenTool },
+  { id: "contact", label: "Contact", es: "Contacto", Icon: Mail },
 ];
-
-function Clock() {
-  const [now, setNow] = useState("");
-  useEffect(() => {
-    const tick = () => setNow(new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }));
-    tick();
-    const id = window.setInterval(tick, 15000);
-    return () => window.clearInterval(id);
-  }, []);
-  return <span suppressHydrationWarning>{now}</span>;
-}
 
 export default function AsideNav() {
   const { t, language, toggleLanguage } = useLanguage();
   const [activeSection, setActiveSection] = useState("");
   const mobileNavRef = useRef<HTMLElement>(null);
+  const [compact, setCompact] = useState(false);
 
   useEffect(() => {
     const targets = sections.flatMap(({ id }) => {
@@ -93,57 +84,52 @@ export default function AsideNav() {
     });
   };
 
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 520px)");
+    const update = () => setCompact(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  const toTop = () => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  const iconSize = compact ? 18 : 20;
+
+  const items: DockItemData[] = [
+    { icon: <ArrowUp size={iconSize} />, label: t("Top", "Inicio"), onClick: toTop },
+    { separator: true },
+    ...sections.map(({ id, label, es, Icon }) => ({
+      icon: <Icon size={iconSize} className={activeSection === id ? "text-brand" : undefined} />,
+      label: t(label, es),
+      active: activeSection === id,
+      onClick: () => scrollTo(id),
+    })),
+    { separator: true },
+    { icon: <Github size={iconSize} />, label: "GitHub", onClick: () => window.open("https://github.com/AkaMario", "_blank", "noopener,noreferrer") },
+    {
+      icon: <span className="font-mono text-[11px] font-bold tracking-wide">{language === "en" ? "ES" : "EN"}</span>,
+      label: t("Cambiar a español", "Switch to English"),
+      onClick: toggleLanguage,
+    },
+  ];
+
   return (
     <nav
       ref={mobileNavRef}
       aria-label={t("Section navigation", "Navegación por secciones")}
-      className="fixed inset-x-0 bottom-0 z-50 flex h-11 items-stretch border-t border-line-strong bg-[#0a0c10]/95 pb-[env(safe-area-inset-bottom)] font-mono text-[12px] backdrop-blur-sm"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-50 h-[88px] pb-[env(safe-area-inset-bottom)] [&>*]:pointer-events-auto"
     >
-      <button
-        type="button"
-        onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
-        className="flex shrink-0 items-center border-r border-line-strong px-3 font-bold text-foreground hover:text-brand"
-        aria-label={t("Back to top", "Volver arriba")}
-      >
-        <span className="sm:hidden">~</span><span className="hidden sm:inline">[mario]</span>
-      </button>
-      <ol className="flex min-w-0 flex-1 items-stretch overflow-x-auto [scrollbar-width:none]">
-        {sections.map(({ id, label, es }, index) => {
-          const active = activeSection === id;
-          return (
-            <li key={id} className="flex">
-              <button
-                type="button"
-                aria-controls={id}
-                aria-current={active ? "location" : undefined}
-                onClick={() => scrollTo(id)}
-                className={cn(
-                  "flex items-center whitespace-nowrap px-3 transition-colors",
-                  active ? "bg-line-strong text-brand" : "text-muted hover:text-foreground",
-                )}
-              >
-                {index + 1}:{t(label, es)}
-                <span aria-hidden="true" className="w-2 text-left">{active ? "*" : ""}</span>
-              </button>
-            </li>
-          );
-        })}
-      </ol>
-      <div className="flex shrink-0 items-center gap-3 pl-3 text-muted">
-        <button
-          type="button"
-          onClick={toggleLanguage}
-          aria-label={t("Cambiar idioma a español", "Switch language to English")}
-          title={t("Cambiar a español", "Switch to English")}
-          className="flex h-full items-center gap-1 px-1 hover:text-foreground"
-        >
-          <span lang="en" className={language === "en" ? "text-brand" : ""}>en</span>
-          <span aria-hidden="true">|</span>
-          <span lang="es" className={language === "es" ? "text-brand" : ""}>es</span>
-        </button>
-        <span className="hidden sm:inline">fedora</span>
-        <span className="hidden bg-line-strong px-3 py-[13px] text-foreground sm:inline"><Clock /></span>
-      </div>
+      <Dock
+        items={items}
+        baseItemSize={compact ? 38 : 44}
+        magnification={compact ? 38 : 60}
+        distance={140}
+        panelHeight={compact ? 54 : 60}
+        gap={compact ? 4 : 8}
+        roundness={0.28}
+        accentColor="#51a2da"
+        showBadges={false}
+      />
     </nav>
   );
 }
