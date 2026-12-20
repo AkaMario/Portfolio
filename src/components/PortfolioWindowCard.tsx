@@ -5,6 +5,8 @@ import { useLanguage } from "./LanguageProvider";
 /* eslint-disable @next/next/no-img-element */
 import { ExternalLink, Github } from "lucide-react";
 import styles from "./PortfolioWindowCard.module.css";
+import SpotlightCard from "./reactbits/SpotlightCard";
+import GlareHover from "./reactbits/GlareHover";
 
 interface PortfolioWindowCardProps {
   title: string;
@@ -40,10 +42,34 @@ export default function PortfolioWindowCard({
   }, [expanded, description, details]);
 
   return (
-    <article className={`${styles.window} ${featured ? styles.featured : ""}`}>
-      <div className={styles.preview}>
+    <SpotlightCard
+      // React Bits SpotlightCard: a soft Fedora-blue light follows the pointer.
+      className={`${styles.window} ${featured ? styles.featured : ""} !p-0`}
+      style={{ borderRadius: 0, ["--spotlight-card-surface" as string]: "rgb(12 14 19 / 0.92)", ["--spotlight-card-border" as string]: "var(--line)" }}
+      spotlightColor="rgba(81, 162, 218, 0.45)"
+      intensity={0.16}
+      spotlightSize={380}
+      borderGlow={0.4}
+      flare={false}
+      role="article"
+    >
+      <GlareHover
+        // React Bits GlareHover: one light sweep across the screenshot on hover.
+        className={styles.preview}
+        width="auto"
+        height="auto"
+        background="#05070a"
+        borderRadius="0"
+        borderColor="transparent"
+        glareColor="#cfe6f7"
+        glareOpacity={0.22}
+        glareAngle={-35}
+        glareSize={220}
+        variant="sheen"
+        transitionDuration={900}
+      >
         <img src={image} alt={title} loading="lazy" />
-      </div>
+      </GlareHover>
       <div className={styles.body}>
         {featured && <p className={styles.featuredLabel}>{t("Latest release", "Último lanzamiento")}</p>}
         <h3 className={styles.title}>{title}</h3>
@@ -88,6 +114,6 @@ export default function PortfolioWindowCard({
           </a>
         </div>
       </div>
-    </article>
+    </SpotlightCard>
   );
 }

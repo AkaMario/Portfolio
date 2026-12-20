@@ -258,8 +258,8 @@ export default function Home() {
             command="open *.fig"
             title={t("Designs", "Diseños")}
             lead={t(
-              "Swipe through the designs and open a prototype to explore it yourself.",
-              "Desliza para descubrir los diseños y abre un prototipo para explorarlo.",
+              "Drag the deck or use the arrows, then open a prototype to explore it yourself.",
+              "Arrastra la pila o usa las flechas, y abre un prototipo para explorarlo.",
             )}
           />
           <DesignCard />

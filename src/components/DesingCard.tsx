@@ -1,17 +1,18 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import styles from "./DesignCarousel.module.css";
-import cardStyles from "./PortfolioWindowCard.module.css";
+import { useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
-import PortfolioWindowCard from "./PortfolioWindowCard";
+import CardSwap, { type CardSwapHandle } from "./reactbits/CardSwap";
+import cardStyles from "./PortfolioWindowCard.module.css";
 
-function DesignCarousel() {
-  const carouselRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+// Designs are visual, so they get a visual browser: React Bits' CardSwap deck
+// on one side (drag, click or use the arrows), and the active design's details
+// on the other. The deck rotates by itself and pauses on hover.
+function DesignShowcase() {
   const { t } = useLanguage();
+  const swapRef = useRef<CardSwapHandle>(null);
+  const [active, setActive] = useState(0);
     const proyectos = [
         {
             titulo: t("Regace Lang landing page redesign", "Rediseño de la página de Regace Lang"),
@@ -51,104 +52,60 @@ function DesignCarousel() {
 
     ]
 
-
-  const updateActiveSlide = () => {
-    const track = trackRef.current;
-    if (!track) return;
-    const slides = Array.from(track.children) as HTMLElement[];
-    const origin = slides[0]?.offsetLeft ?? 0;
-    let closest = 0;
-    slides.forEach((slide, index) => {
-      if (Math.abs(slide.offsetLeft - origin - track.scrollLeft) <
-          Math.abs(slides[closest].offsetLeft - origin - track.scrollLeft)) closest = index;
-    });
-    setActiveIndex(closest);
-  };
-
-  const goToSlide = useCallback((index: number) => {
-    const track = trackRef.current;
-    const slide = track?.children[index] as HTMLElement | undefined;
-    const first = track?.children[0] as HTMLElement | undefined;
-    if (!track || !slide || !first) return;
-    track.scrollTo({
-      left: slide.offsetLeft - first.offsetLeft,
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-    });
-  }, []);
-
-  useEffect(() => {
-    const handlePageKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-      const carousel = carouselRef.current;
-      const track = trackRef.current;
-      if (!carousel || !track) return;
-      const target = event.target;
-      if (target instanceof Element) {
-        if (target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"], [role="slider"], [role="spinbutton"]')) return;
-        if (!carousel.contains(target) && target.closest('a, button, [role="button"]')) return;
-      }
-      const { top, bottom } = track.getBoundingClientRect();
-      if (bottom <= window.innerHeight * 0.25 || top >= window.innerHeight * 0.75) return;
-      event.preventDefault();
-      goToSlide(Math.max(0, Math.min(track.children.length - 1,
-        activeIndex + (event.key === "ArrowRight" ? 1 : -1))));
-    };
-
-    window.addEventListener("keydown", handlePageKeyDown);
-    return () => window.removeEventListener("keydown", handlePageKeyDown);
-  }, [activeIndex, goToSlide]);
-
-  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    if (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
-    const next = event.key === "ArrowRight" ? Math.min(activeIndex + 1, proyectos.length - 1)
-      : event.key === "ArrowLeft" ? Math.max(activeIndex - 1, 0)
-      : event.key === "Home" ? 0 : event.key === "End" ? proyectos.length - 1 : null;
-    if (next === null) return;
-    event.preventDefault();
-    goToSlide(next);
-  };
+  const current = proyectos[active] ?? proyectos[0];
+  const pad = (n: number) => String(n).padStart(2, "0");
 
   return (
-    <div ref={carouselRef} className={styles.carousel} role="region" aria-roledescription={t("carousel", "carrusel")} aria-label={t("Design portfolio", "Portafolio de diseños")}>
-      <div className={styles.controls}>
-        <p className={styles.counter} aria-live="polite" aria-atomic="true">
-          {String(activeIndex + 1).padStart(2, "0")} / {String(proyectos.length).padStart(2, "0")}
+    <div data-animate="fade-up" className="grid min-w-0 items-center gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
+      <div className="term-panel order-2 flex min-w-0 flex-col justify-center p-6 sm:p-8 lg:order-1 lg:min-h-[320px]">
+        <p className="font-mono text-xs text-muted" aria-live="polite" aria-atomic="true">
+          {pad(active + 1)} / {pad(proyectos.length)}
         </p>
-        <div className={styles.arrows}>
-          <button type="button" className={cardStyles.button} aria-label={t("Previous design", "Diseño anterior")} aria-controls="design-carousel" disabled={activeIndex === 0} onClick={() => goToSlide(activeIndex - 1)}>
-            <ArrowLeft size={18} aria-hidden="true" />
-          </button>
-          <button type="button" className={cardStyles.button} aria-label={t("Next design", "Siguiente diseño")} aria-controls="design-carousel" disabled={activeIndex === proyectos.length - 1} onClick={() => goToSlide(activeIndex + 1)}>
-            <ArrowRight size={18} aria-hidden="true" />
-          </button>
+        <h3 key={`title-${active}`} className="mt-3 font-mono text-2xl font-bold tracking-tight text-foreground">{current.titulo}</h3>
+        <p key={`desc-${active}`} className="mt-3 leading-relaxed text-muted">{current.descripcion}</p>
+        <div className="mt-5">
+          <ul className={cardStyles.tags} aria-label={t("Tools", "Herramientas")}>
+            {current.tecnologias.map((tool) => <li key={tool}>{tool}</li>)}
+          </ul>
+        </div>
+        <div className="mt-auto flex flex-wrap items-center gap-3 pt-6">
+          <a className={`${cardStyles.button} ${cardStyles.primary}`} href={current.demo} target="_blank" rel="noopener noreferrer">
+            <ExternalLink size={14} aria-hidden="true" /> {current.cta}
+            <span className={cardStyles.srOnly}> ({t("opens in a new tab", "se abre en una nueva pestaña")})</span>
+          </a>
+          <div className="ml-auto flex gap-2">
+            <button type="button" className={cardStyles.button} aria-label={t("Previous design", "Diseño anterior")} onClick={() => swapRef.current?.prev()}>
+              <ArrowLeft size={16} aria-hidden="true" />
+            </button>
+            <button type="button" className={cardStyles.button} aria-label={t("Next design", "Siguiente diseño")} onClick={() => swapRef.current?.next()}>
+              <ArrowRight size={16} aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </div>
-      <div id="design-carousel" ref={trackRef} className={styles.track} onScroll={updateActiveSlide} onKeyDown={handleKeyDown} tabIndex={0} aria-label={t("Use arrow keys or swipe to browse designs", "Usa las flechas o desliza para recorrer los diseños")}>
-        {proyectos.map((proyecto, index) => (
-          <div key={proyecto.imagen} className={styles.slide} role="group" aria-roledescription={t("slide", "diapositiva")} aria-label={`${index + 1} ${t("of", "de")} ${proyectos.length}: ${proyecto.titulo}`}>
-            <PortfolioWindowCard
-              title={proyecto.titulo}
-              description={proyecto.descripcion}
-              actionLabel={proyecto.cta}
-              image={proyecto.imagen}
-              technologies={proyecto.tecnologias}
-              demo={proyecto.demo}
-              kind="design"
-            />
-          </div>
-        ))}
-      </div>
-      <div className={styles.indicators} aria-label={t("Choose a design", "Elige un diseño")}>
-        {proyectos.map((proyecto, index) => (
-          <button key={proyecto.imagen} type="button" className={styles.indicator} aria-label={`${t("Go to", "Ir a")} ${proyecto.titulo}`} aria-controls="design-carousel" aria-current={activeIndex === index ? "true" : undefined} onClick={() => goToSlide(index)}>
-            <span />
-          </button>
-        ))}
+
+      <div className="order-1 min-w-0 lg:order-2">
+        <CardSwap
+          ref={swapRef}
+          items={proyectos.map((p) => ({ title: p.titulo, image: p.imagen, alt: p.titulo }))}
+          width={520}
+          height={360}
+          cardDistance={48}
+          verticalDistance={52}
+          skewAmount={4}
+          visibleCards={4}
+          delay={5000}
+          cardRadius={6}
+          dim={0.55}
+          onChange={setActive}
+          onCardClick={(index) => { if (index === active) window.open(current.demo, "_blank", "noopener,noreferrer"); }}
+        />
+        <p className="mt-3 text-center font-mono text-[11px] text-muted/70">
+          {t("drag or click the cards · ← → to browse", "arrastra o haz clic en las tarjetas · ← → para recorrer")}
+        </p>
       </div>
     </div>
   );
 }
 
-export default DesignCarousel;
+export default DesignShowcase;
